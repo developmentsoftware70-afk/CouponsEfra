@@ -191,8 +191,6 @@
     <script src="{{asset($activeTemplateTrue.'js/odometer.min.js')}}"></script>
     <script src="{{asset($activeTemplateTrue.'js/jquery.appear.min.js')}}"></script>
 
-    <script src="{{asset($activeTemplateTrue.'js/bootstrap.min.js')}}"></script>
-
     <script src="{{asset($activeTemplateTrue.'js/slick.min.js')}}"></script>
     <script src="{{asset($activeTemplateTrue.'js/wow.min.js')}}"></script>
     <script src="{{asset($activeTemplateTrue.'js/main.js')}}?v={{ time() }}"></script>

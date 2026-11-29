@@ -77,11 +77,18 @@ class SiteController extends Controller
             return Slider::where('status', '1')->get();
         });
 
-        // Record real-time impressions for active offers on home page
-        $homeCoupons = Coupon::where('status', 1)->latest()->take(12)->pluck('id')->all();
-        $homeDeals   = Deal::where('status', 1)->latest()->take(12)->pluck('id')->all();
-        $this->recordImpressions($homeCoupons, 'coupon');
-        $this->recordImpressions($homeDeals, 'deal');
+        // Record real-time impressions once per user session to avoid heavy blocking SQL writes on every page view
+        if (!session()->has('home_impressions_recorded')) {
+            session()->put('home_impressions_recorded', true);
+            $homeCoupons = Cache::remember('home_coupon_ids_12', 1800, function () {
+                return Coupon::where('status', 1)->latest()->take(12)->pluck('id')->all();
+            });
+            $homeDeals = Cache::remember('home_deal_ids_12', 1800, function () {
+                return Deal::where('status', 1)->latest()->take(12)->pluck('id')->all();
+            });
+            $this->recordImpressions($homeCoupons, 'coupon');
+            $this->recordImpressions($homeDeals, 'deal');
+        }
 
         return view($this->activeTemplate . 'home', compact('pageTitle','sections','categories','slider'));
     }

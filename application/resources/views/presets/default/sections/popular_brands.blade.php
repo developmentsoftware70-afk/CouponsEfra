@@ -21,10 +21,12 @@
     $popularBrandsContent  = getContent('popular_brands.content', true);
     $popularBrandsElements = getContent('popular_brands.element');
 
-    // Load all active stores with their active coupons
-    $allStores = App\Models\Store::where('status', 1)->with(['coupons' => function($q) {
-        $q->where('status', 1);
-    }])->get();
+    // Load all active stores with their active coupons (cached for fast response)
+    $allStores = \Illuminate\Support\Facades\Cache::remember('home_popular_brands_stores_coupons', 600, function() {
+        return App\Models\Store::where('status', 1)->with(['coupons' => function($q) {
+            $q->where('status', 1);
+        }])->get();
+    });
 
     // Map curated metadata (custom logo, sale tag, fallback cashback) from popular_brands.element to store_id
     // Pass 1: exact normalized name match first so prefix matches never overwrite an exact store

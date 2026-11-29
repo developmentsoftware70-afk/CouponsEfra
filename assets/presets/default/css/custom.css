@@ -2048,3 +2048,54 @@ body {
 .section-slider:active {
     cursor: grabbing;
 }
+
+/* ==============================================================
+   MOBILE & TABLET ULTRA-SMOOTH TOUCH & GPU ACCELERATION
+   ============================================================== */
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+/* Enable hardware acceleration & smooth touch gestures for all sliders */
+.slick-slider,
+.slick-list,
+.slick-track {
+    touch-action: pan-y !important;
+    -webkit-overflow-scrolling: touch !important;
+}
+
+.slick-slide {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+    will-change: transform;
+}
+
+/* Ensure smooth card touch dragging without vertical scroll lock */
+.premium-deal-card,
+.ck-style-card,
+.flash-deal-card,
+.cat-squircle-card,
+.custom-brand-card,
+.slider-item {
+    touch-action: pan-y !important;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* Fix mobile card transitions so gestures respond instantly */
+@media (max-width: 767px) {
+    .premium-deal-card,
+    .ck-style-card,
+    .flash-deal-card {
+        transition: transform 0.2s ease-out !important;
+        margin-left: 4px !important;
+        margin-right: 4px !important;
+    }
+
+    .slick-slide {
+        padding: 0 4px !important;
+    }
+}

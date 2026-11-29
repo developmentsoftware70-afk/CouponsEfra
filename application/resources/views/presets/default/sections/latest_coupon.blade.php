@@ -543,10 +543,16 @@
                 dots: false,
                 infinite: true,
                 autoplay: true,
-                autoplaySpeed: 2500,
-                speed: 700,
+                autoplaySpeed: 3000,
+                speed: 350,
                 pauseOnHover: true,
                 pauseOnFocus: true,
+                draggable: true,
+                swipe: true,
+                swipeToSlide: true,
+                touchMove: true,
+                touchThreshold: 15,
+                cssEase: 'cubic-bezier(0.25, 1, 0.5, 1)',
                 slidesToShow: 3,
                 slidesToScroll: 1,
                 arrows: true,
@@ -568,10 +574,17 @@
                         }
                     },
                     {
-                        breakpoint: 600,
+                        breakpoint: 768,
                         settings: {
-                            slidesToShow: 1,
+                            slidesToShow: 1.2,
                             arrows: true
+                        }
+                    },
+                    {
+                        breakpoint: 480,
+                        settings: {
+                            slidesToShow: 1.12,
+                            arrows: false
                         }
                     }
                 ]
@@ -630,8 +643,9 @@
             }
         });
 
-        // Subtle & Ultra-Slow Falling Snow Particles (Atmospheric Cloud Effect)
+        // Subtle & Ultra-Slow Falling Snow Particles (Atmospheric Cloud Effect: Disabled on mobile for 60fps performance)
         (function initSnowfall() {
+            if (window.innerWidth < 768) return;
             var canvas = document.getElementById('flashRainCanvas');
             if (!canvas) return;
             var ctx = canvas.getContext('2d');
