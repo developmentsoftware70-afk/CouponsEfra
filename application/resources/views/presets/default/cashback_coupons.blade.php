@@ -7,11 +7,15 @@
 <style>
     /* Card Styles */
     .vertical-coupon-card {
+    .vertical-coupon-card {
         position: relative;
         border-radius: 12px;
         overflow: hidden;
         margin-bottom: 24px;
-        height: 220px;
+        width: 100%;
+        aspect-ratio: 16 / 11;
+        height: auto;
+        min-height: 145px;
         display: block;
         background: #f8f9fa;
         border: 1px solid #eaeaea;

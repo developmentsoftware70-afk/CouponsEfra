@@ -185,7 +185,10 @@
     background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
     border-radius: 20px;
     padding: 20px 20px;
-    height: 235px;
+    width: 100%;
+    aspect-ratio: 16 / 9.2;
+    height: auto;
+    min-height: 165px;
     position: relative;
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, 0.12);
@@ -206,6 +209,9 @@
     border: none !important;
     overflow: hidden !important;
     border-radius: 20px !important;
+    aspect-ratio: 16 / 9.2 !important;
+    height: auto !important;
+    min-height: 165px;
 }
 
 .flash-banner-only-card .flash-banner-only-img {
@@ -511,8 +517,10 @@
         font-size: 28px;
     }
     .flash-deal-card {
-        height: 210px;
-        padding: 16px 16px;
+        aspect-ratio: 16 / 9.2;
+        height: auto;
+        min-height: 155px;
+        padding: 14px 14px;
     }
     .flash-card-title {
         font-size: 16px;

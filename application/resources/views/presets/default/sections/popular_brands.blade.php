@@ -228,7 +228,10 @@
         justify-content: space-between;
         overflow: hidden;
         text-decoration: none !important;
-        height: 205px;
+        width: 100%;
+        aspect-ratio: 1 / 1.08;
+        height: auto;
+        min-height: 155px;
         transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
         position: relative;
     }
@@ -306,7 +309,8 @@
             grid-gap: 12px;
         }
         .pop-brand-card {
-            height: 195px;
+            aspect-ratio: 1 / 1.08;
+            height: auto;
         }
     }
     @media (max-width: 1199px) {
@@ -331,7 +335,9 @@
             grid-gap: 10px;
         }
         .pop-brand-card {
-            height: 165px;
+            aspect-ratio: 1 / 1.08;
+            height: auto;
+            min-height: 140px;
             border-radius: 14px;
         }
         .pop-brand-tag {

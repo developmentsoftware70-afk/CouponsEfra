@@ -2,7 +2,7 @@
     <style>
         .adv-about-area {
             background-color: #ffffff;
-            font-family: 'Inter', 'Segoe UI', sans-serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             padding: 80px 0;
         }
         .adv-about-wrapper {

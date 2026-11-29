@@ -8,6 +8,11 @@
     <title>{{ !empty($seoContents['title']) ? $seoContents['title'] : $general->siteName(__($pageTitle)) }}</title>
     @include('includes.seo')
     @stack('seo')
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+
     <!-- Bootstrap CSS -->
     <link href="{{ asset('assets/common/css/bootstrap.min.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/common/css/all.min.css') }}" rel="stylesheet">
@@ -122,7 +127,7 @@
                 <div class="modal-body" style="padding: 24px 28px;">
                     <!-- Logo -->
                     <div class="text-center mb-4 mt-2">
-                        <h3 style="font-weight: 800; font-size: 22px; color: #111827; margin: 0; font-family: 'Inter', sans-serif;">
+                        <h3 style="font-weight: 800; font-size: 22px; color: #111827; margin: 0; font-family: 'Plus Jakarta Sans', sans-serif;">
                             Coupons<span style="color: #00c283;">Efra</span>
                         </h3>
                     </div>

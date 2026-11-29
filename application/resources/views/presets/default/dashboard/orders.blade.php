@@ -3,9 +3,9 @@
 
 @section('content')
 <div class="container my-5">
-    <h2 class="mb-4" style="font-family: 'Inter', sans-serif; font-weight: 700;">{{ __('My Orders') }}</h2>
+    <h2 class="mb-4" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700;">{{ __('My Orders') }}</h2>
     <div class="table-responsive">
-        <table class="table table-hover align-middle" style="font-family: 'Inter', sans-serif;">
+        <table class="table table-hover align-middle" style="font-family: 'Plus Jakarta Sans', sans-serif;">
             <thead class="table-light">
                 <tr>
                     <th style="min-width: 200px; white-space: nowrap;">{{ __('Order ID') }}</th>

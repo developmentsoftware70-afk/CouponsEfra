@@ -744,7 +744,7 @@
 .ck-editorial-section {
     background: #ffffff;
     padding: 24px 0 60px;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     color: #334155;
 }
 
@@ -831,7 +831,7 @@
    ========================================== */
 .ck-rich-description-body,
 .ck-rich-description-body * {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
 }
 
 .ck-rich-description-body {
@@ -841,7 +841,7 @@
 }
 
 .ck-rich-description-body p {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
     font-size: 14px !important;
     line-height: 1.6 !important;
     color: #334155 !important;

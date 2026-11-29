@@ -144,7 +144,7 @@
        ======================================================== */
     body {
         background-color: #f8fafc;
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     /* Breadcrumbs */

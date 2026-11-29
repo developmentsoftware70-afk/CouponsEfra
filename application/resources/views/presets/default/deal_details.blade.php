@@ -670,7 +670,7 @@
 
 .ck-rich-description-body,
 .ck-rich-description-body * {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
 }
 
 .ck-rich-description-body {
@@ -680,7 +680,7 @@
 }
 
 .ck-rich-description-body p {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
     font-size: 14.5px !important;
     line-height: 1.65 !important;
     color: #334155 !important;

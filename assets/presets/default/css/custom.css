@@ -1,3 +1,42 @@
+/* ========================================================
+   GLOBAL UNIVERSAL FONT ENFORCEMENT: PLUS JAKARTA SANS
+   Ensures all current and future frontend components,
+   modals, sections, navigation, and text elements
+   automatically use Plus Jakarta Sans.
+   ======================================================== */
+:root {
+    --heading-font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    --body-font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    --font-family-base: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    --bs-body-font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+
+html, body,
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6,
+p, label, strong, b, small,
+input, button, select, optgroup, textarea,
+.form-control, .form-select, .form--control, .btn, .cmn-btn, .btn--base,
+table, th, td, .table,
+.card, .card-header, .card-title, .card-body,
+.modal, .dropdown-menu, .dropdown-item,
+.header, .footer, .sidebar, .navbar, .breadcrumb, .badge {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+
+/* Ensure Icons & Monospace are never overridden */
+.fa, .fas, .far, .fab, .fal, .fad, .la, .las, .lar, .lab,
+[class^="la-"], [class*=" la-"], [class^="las"], [class*=" las"],
+[class^="fa-"], [class*=" fa-"], [class^="fas"], [class*=" fas"],
+[class^="far"], [class*=" far"], [class^="fab"], [class*=" fab"] {
+    font-family: "Font Awesome 5 Free", "Font Awesome 5 Brands", 'Line Awesome Free' !important;
+}
+.fab, [class*="fa-brands"] {
+    font-family: "Font Awesome 5 Brands" !important;
+}
+code, kbd, samp, pre {
+    font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !important;
+}
+
 body {
     overflow-x: hidden;
 }
@@ -912,7 +951,10 @@ h4.n15-color a {
     display: flex;
     align-items: center;
     color: #fff;
-    height: 220px;
+    width: 100%;
+    aspect-ratio: 16 / 10.5;
+    height: auto;
+    min-height: 145px;
     box-shadow: none;
     /* removed shadow completely */
     transition: all 0.3s ease;
@@ -935,6 +977,9 @@ h4.n15-color a {
     position: relative !important;
     overflow: hidden !important;
     border-radius: 12px !important;
+    aspect-ratio: 16 / 10.5 !important;
+    height: auto !important;
+    min-height: 145px;
 }
 
 .ck-banner-only-card .ck-banner-only-img {
@@ -1212,7 +1257,9 @@ h4.n15-color a {
 /* --- TABLET RESPONSIVENESS (768px to 991px) --- */
 @media (max-width: 991px) and (min-width: 768px) {
     .ck-style-card {
-        height: 180px;
+        aspect-ratio: 16 / 10.5;
+        height: auto;
+        min-height: 145px;
     }
 
     .ck-card-left {
@@ -1242,8 +1289,9 @@ h4.n15-color a {
 /* --- MOBILE RESPONSIVENESS (Up to 767px) --- */
 @media (max-width: 767px) {
     .ck-style-card {
-        height: 150px;
-        min-height: 150px;
+        aspect-ratio: 16 / 10.5;
+        height: auto;
+        min-height: 140px;
         margin: 5px;
         align-items: stretch;
     }

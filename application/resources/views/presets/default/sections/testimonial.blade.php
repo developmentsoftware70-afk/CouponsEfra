@@ -49,7 +49,7 @@
                 line-height: 1.6;
                 margin-bottom: 12px;
                 font-style: normal;
-                font-family: 'Inter', 'Segoe UI', sans-serif;
+                font-family: 'Plus Jakarta Sans', sans-serif;
             }
             .adv-user-info {
                 margin-top: auto;
