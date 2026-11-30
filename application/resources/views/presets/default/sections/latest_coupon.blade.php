@@ -40,7 +40,7 @@
                         <div class="slider-item">
                             <div class="flash-deal-card-wrapper position-relative">
                                 {{-- Heart / Wishlist Button --}}
-                                <button type="button" class="addToWishList flash-wishlist-pill" data-id="{{ $item->id }}" title="@lang('Add to wishlist')" aria-label="@lang('Add to wishlist')">
+                                <button type="button" class="addToWishList flash-wishlist-pill" data-id="{{ $item->id }}" title="@lang('Add to wishlist')">
                                     @if (auth()->check() && $item->wishlists->count() > 0)
                                         <i class="fas fa-heart text-danger"></i>
                                     @else
@@ -64,7 +64,7 @@
                                                 <div class="flash-card-body">
                                                     <div class="flash-card-brand-pill">
                                                         @if($item->store && $item->store->image)
-                                                            <img src="{{ getImage(getFilePath('store') . '/' . @$item->store->image) }}" alt="{{ @$item->store->name }}" loading="lazy">
+                                                            <img src="{{ getImage(getFilePath('store') . '/' . @$item->store->image) }}" alt="{{ @$item->store->name }}">
                                                         @elseif($item->store)
                                                             <span class="flash-brand-text">{{ Str::limit(@$item->store->name, 12) }}</span>
                                                         @else

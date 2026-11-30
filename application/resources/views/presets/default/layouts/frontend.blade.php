@@ -8,30 +8,29 @@
     <title>{{ !empty($seoContents['title']) ? $seoContents['title'] : $general->siteName(__($pageTitle)) }}</title>
     @include('includes.seo')
     @stack('seo')
-    <!-- Fast DNS prefetch & Preconnect -->
-    <link rel="dns-prefetch" href="//fonts.googleapis.com">
-    <link rel="dns-prefetch" href="//fonts.gstatic.com">
-    <link rel="dns-prefetch" href="//pagead2.googlesyndication.com">
+    <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
 
-    <!-- Bootstrap & Core Layout CSS -->
+    <!-- Bootstrap CSS -->
     <link href="{{ asset('assets/common/css/bootstrap.min.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/common/css/all.min.css') }}" rel="stylesheet">
+    <link rel="stylesheet" href="{{asset('assets/common/css/line-awesome.min.css')}}">
+
+    <link rel="stylesheet" href="{{asset($activeTemplateTrue.'css/animate.min.css')}}">
+    <link rel="stylesheet" href="{{asset($activeTemplateTrue.'css/odometer.css')}}">
+    <link rel="stylesheet" href="{{asset($activeTemplateTrue.'css/glightbox.min.css')}}">
+    <link rel="stylesheet" href="{{asset($activeTemplateTrue.'css/slick.css')}}">
     <link rel="stylesheet" href="{{asset($activeTemplateTrue.'css/main.css')}}">
     <link rel="stylesheet" href="{{asset($activeTemplateTrue.'css/custom.css')}}?v={{ @filemtime(base_path('../assets/presets/default/css/custom.css')) ?: '1.0' }}">
-
-    <!-- Non-critical CSS (Asynchronously loaded to eliminate render-blocking) -->
-    <link rel="stylesheet" href="{{asset('assets/common/css/line-awesome.min.css')}}" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="{{asset($activeTemplateTrue.'css/animate.min.css')}}" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="{{asset($activeTemplateTrue.'css/odometer.css')}}" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="{{asset($activeTemplateTrue.'css/glightbox.min.css')}}" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="{{asset($activeTemplateTrue.'css/slick.css')}}" media="print" onload="this.media='all'">
     @stack('style-lib')
     @stack('style')
 
     <link rel="stylesheet" href="{{ asset($activeTemplateTrue.'css/color.php') }}?color={{ $general->base_color }}&secondColor={{ $general->secondary_color }}">
+    
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2807125110167312"
+     crossorigin="anonymous"></script>
 </head>
 <body>
     <div class="sidebar-overlay"></div>
@@ -85,21 +84,21 @@
                                 <!-- Copy Link and Deal Button -->
                                 <div class="d-flex gap-2 mt-3">
                                     <a href="#" class="btn btn--base dealAnchor copy-link-btn w-100">@lang('Copy Link')</a>
-                                    <input type="text" class="dealLink visually-hidden" name="link" aria-label="Deal Link">
-                                    <a href="#" class="btn btn--base dealBtn w-100" target="_blank" aria-label="@lang('Visit Deal')"><span class="buttonLabel"></span></a>
+                                    <input type="text" class="dealLink visually-hidden" name="link">
+                                    <a href="#" class="btn btn--base dealBtn w-100" target="_blank"><span class="buttonLabel"></span></a>
                                 </div>
 
                                 <div class="footer-item social-wrapper mt-4">
                                     <p class="mb-3">@lang('Share this deal now.')</p>
                                     <ul class="social-list">
                                         <li class="social-list__item">
-                                            <a href="#" class="social-list__link share-link" target="_blank" data-social="facebook" aria-label="Share on Facebook"><i class="fab fa-facebook-f"></i></a>
+                                            <a href="#" class="social-list__link share-link" target="_blank" data-social="facebook"><i class="fab fa-facebook-f"></i></a>
                                         </li>
                                         <li class="social-list__item">
-                                            <a href="#" class="social-list__link share-link" target="_blank" data-social="twitter" aria-label="Share on Twitter"><i class="fab fa-twitter"></i></a>
+                                            <a href="#" class="social-list__link share-link" target="_blank" data-social="twitter"><i class="fab fa-twitter"></i></a>
                                         </li>
                                         <li class="social-list__item">
-                                            <a href="#" class="social-list__link share-link" target="_blank" data-social="linkedin" aria-label="Share on LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                                            <a href="#" class="social-list__link share-link" target="_blank" data-social="linkedin"><i class="fab fa-linkedin-in"></i></a>
                                         </li>
                                     </ul>
                                 </div>
@@ -144,16 +143,16 @@
                         @csrf
                         
                         <div class="mb-3 text-start">
-                            <label for="reqModalUsername" style="font-size: 13px; color: #4b5563; margin-bottom: 6px; font-weight: 500;">@lang('Email Address')</label>
-                            <input type="text" id="reqModalUsername" name="username" class="form-control" placeholder="Admin" aria-label="@lang('Email Address')" style="background-color: #f0f7ff; border: 1px solid #b6d4fe; border-radius: 6px; padding: 10px 14px; font-size: 14px; color: #374151; box-shadow: none;" required>
+                            <label style="font-size: 13px; color: #4b5563; margin-bottom: 6px; font-weight: 500;">Email Address</label>
+                            <input type="text" name="username" class="form-control" placeholder="Admin" style="background-color: #f0f7ff; border: 1px solid #b6d4fe; border-radius: 6px; padding: 10px 14px; font-size: 14px; color: #374151; box-shadow: none;" required>
                         </div>
 
                         <div class="mb-4 text-start">
                             <div class="d-flex justify-content-between align-items-center mb-1">
-                                <label for="reqModalPassword" style="font-size: 13px; color: #4b5563; margin: 0; font-weight: 500;">@lang('Password')</label>
+                                <label style="font-size: 13px; color: #4b5563; margin: 0; font-weight: 500;">Password</label>
                                 <a href="{{ route('user.password.request') }}" style="font-size: 12px; color: #00c283; text-decoration: none; font-weight: 600;">Forgot Password?</a>
                             </div>
-                            <input type="password" id="reqModalPassword" name="password" class="form-control" placeholder="••••••••" aria-label="@lang('Password')" style="background-color: #f0f7ff; border: 1px solid #b6d4fe; border-radius: 6px; padding: 10px 14px; font-size: 16px; color: #374151; letter-spacing: 2px; box-shadow: none;" required>
+                            <input type="password" name="password" class="form-control" placeholder="••••••••" style="background-color: #f0f7ff; border: 1px solid #b6d4fe; border-radius: 6px; padding: 10px 14px; font-size: 16px; color: #374151; letter-spacing: 2px; box-shadow: none;" required>
                         </div>
 
                         <button type="submit" class="btn w-100 modal-auth-btn" style="background-color: #00c283; color: #fff; font-weight: 600; padding: 10px; border-radius: 6px; font-size: 15px; border: 1px solid #065f46; transition: background-color 0.2s;">
@@ -194,7 +193,7 @@
 
     <script src="{{asset($activeTemplateTrue.'js/slick.min.js')}}"></script>
     <script src="{{asset($activeTemplateTrue.'js/wow.min.js')}}"></script>
-    <script src="{{asset($activeTemplateTrue.'js/main.js')}}?v={{ @filemtime(base_path('../assets/presets/default/js/main.js')) ?: '1.2' }}"></script>
+    <script src="{{asset($activeTemplateTrue.'js/main.js')}}?v={{ time() }}"></script>
 
     @stack('script-lib')
     @stack('script')
@@ -589,12 +588,12 @@
                         @csrf
                         <input type="hidden" name="intended_url" id="modalIntendedUrl" value="">
                         <div class="mb-3">
-                            <label for="globalModalUsername" class="form-label fw-semibold" style="font-size: 13px;">@lang('Username or Email')</label>
-                            <input type="text" id="globalModalUsername" name="username" class="form-control" style="border-radius: 10px; padding: 10px 14px;" placeholder="@lang('Enter username or email')" aria-label="@lang('Username or Email')" required>
+                            <label class="form-label fw-semibold" style="font-size: 13px;">@lang('Username or Email')</label>
+                            <input type="text" name="username" class="form-control" style="border-radius: 10px; padding: 10px 14px;" placeholder="@lang('Enter username or email')" required>
                         </div>
                         <div class="mb-3">
-                            <label for="globalModalPassword" class="form-label fw-semibold" style="font-size: 13px;">@lang('Password')</label>
-                            <input type="password" id="globalModalPassword" name="password" class="form-control" style="border-radius: 10px; padding: 10px 14px;" placeholder="@lang('Enter password')" aria-label="@lang('Password')" required>
+                            <label class="form-label fw-semibold" style="font-size: 13px;">@lang('Password')</label>
+                            <input type="password" name="password" class="form-control" style="border-radius: 10px; padding: 10px 14px;" placeholder="@lang('Enter password')" required>
                         </div>
                         <button type="submit" class="btn w-100 fw-bold text-white py-2" style="background: #0047ff; border-radius: 10px;">
                             @lang('Login & Continue to Deal') <i class="fas fa-arrow-right ms-1"></i>
@@ -655,7 +654,6 @@
     </script>
     @endguest
 
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2807125110167312" crossorigin="anonymous"></script>
 </body>
 </html>
 

@@ -14,9 +14,9 @@
           $topAdLink = appendTrackingSource($item->data_values->link ?? '#');
       @endphp
 
-      <a href="{{ $topAdLink }}" class="single-slide-link d-block text-decoration-none" target="_blank" rel="noopener noreferrer" aria-label="Sponsored advertisement">
+      <a href="{{ $topAdLink }}" class="single-slide-link d-block text-decoration-none" target="_blank" rel="noopener noreferrer">
         <div class="single-slide position-relative text-center">
-          <img src="{{ $bgImage }}" alt="Sponsored banner" class="img-fluid w-100 slide-image" loading="lazy">
+          <img src="{{ $bgImage }}" alt="Top Ad" class="img-fluid w-100 slide-image">
         </div>
       </a>
     @endforeach

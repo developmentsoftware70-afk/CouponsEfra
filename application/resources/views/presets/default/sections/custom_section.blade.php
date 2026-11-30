@@ -40,7 +40,7 @@
                         $itemImg = getImage('assets/images/frontend/' . $secKey . '/' . @$item->data_values->item_image, '400x300');
                     @endphp
                     <div class="custom-grid-item">
-                        <a href="{{ $itemLink }}" class="custom-brand-card" aria-label="{{ $itemTitle ?? 'Brand' }}">
+                        <a href="{{ $itemLink }}" class="custom-brand-card">
                             <div class="custom-brand-tag">
                                 {{ __($itemTag) }}
                             </div>
@@ -73,8 +73,8 @@
                         $itemImg = getImage('assets/images/frontend/' . $secKey . '/' . @$item->data_values->item_image, '1920x450');
                     @endphp
                     <div class="col-md-6 col-12">
-                        <a href="{{ $itemLink }}" class="d-block overflow-hidden rounded-3 border shadow-sm" target="_blank" aria-label="{{ $itemTitle ?? 'Banner' }}">
-                            <img src="{{ $itemImg }}" alt="{{ $itemTitle }}" class="img-fluid w-100" style="object-fit: cover;" loading="lazy">
+                        <a href="{{ $itemLink }}" class="d-block overflow-hidden rounded-3 border shadow-sm" target="_blank">
+                            <img src="{{ $itemImg }}" alt="{{ $itemTitle }}" class="img-fluid w-100" style="object-fit: cover;">
                         </a>
                     </div>
                 @empty
@@ -99,7 +99,7 @@
                             $itemImg = getImage('assets/images/frontend/' . $secKey . '/' . @$item->data_values->item_image, '800x400');
                         @endphp
                         <div class="col-md-5 text-center">
-                            <img src="{{ $itemImg }}" alt="{{ $itemTitle }}" class="img-fluid rounded-2" style="max-height: 220px; object-fit: contain;" loading="lazy">
+                            <img src="{{ $itemImg }}" alt="{{ $itemTitle }}" class="img-fluid rounded-2" style="max-height: 220px; object-fit: contain;">
                         </div>
                         <div class="col-md-7">
                             @if($itemTag)

@@ -236,7 +236,7 @@ footer.footer-area .bottom-footer-text a:hover {
                             <ul class="social-list wow animate__animated animate__fadeInUp" data-wow-delay="1s">
                                 @foreach( $socialIconElements as $item)
                                 <li class="social-list__item">
-                                    <a href="{{$item->data_values->url}}" class="social-list__link" target="_blank" aria-label="Social link">
+                                    <a href="{{$item->data_values->url}}" class="social-list__link" target="_blank">
                                     @php echo $item->data_values->social_icon; @endphp
                                     </a> 
                                 </li>
@@ -277,8 +277,8 @@ footer.footer-area .bottom-footer-text a:hover {
                             <div class="subscribe-box">
                                 <form  action="{{route('subscribe')}}" method="POST">
                                     @csrf
-                                    <input type="text" class="form--control footer-input footer-email" name="email" placeholder="@lang('Enter your mail')..." aria-label="@lang('Enter your email')">
-                                    <button class="btn btn--base sub-btn" type="submit" aria-label="@lang('Subscribe to newsletter')"><i class="fas fa-arrow-right"></i></button>
+                                    <input type="text" class="form--control footer-input footer-email" name="email" placeholder="@lang('Enter your mail')...">
+                                    <button class="btn btn--base sub-btn" type="submit"><i class="fas fa-arrow-right"></i></button>
                                 </form>
                             </div>
                         </div>
