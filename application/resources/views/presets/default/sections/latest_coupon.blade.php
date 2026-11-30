@@ -162,9 +162,15 @@
         padding: 0 12% 0 0 !important;
     }
 }
-@media (max-width: 600px) {
+@media (max-width: 768px) {
+    .flash-deals-slider-wrap {
+        padding: 0 10px !important;
+    }
     .ck-latest-slider .slick-list {
-        padding: 0 14% 0 0 !important;
+        padding: 0 16% 0 0 !important;
+    }
+    .flash-deal-card-wrapper {
+        margin: 8px 6px !important;
     }
 }
 
@@ -576,14 +582,9 @@
                     {
                         breakpoint: 768,
                         settings: {
-                            slidesToShow: 1.2,
-                            arrows: true
-                        }
-                    },
-                    {
-                        breakpoint: 480,
-                        settings: {
-                            slidesToShow: 1.12,
+                            slidesToShow: 1,
+                            slidesToScroll: 1,
+                            swipeToSlide: false,
                             arrows: false
                         }
                     }

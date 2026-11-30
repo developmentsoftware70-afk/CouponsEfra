@@ -263,7 +263,7 @@
       pauseOnFocus: true,
       draggable: true,
       swipe: true,
-      swipeToSlide: false,
+      swipeToSlide: true,
       touchMove: true,
       touchThreshold: 15,
       cssEase: 'cubic-bezier(0.25, 1, 0.5, 1)',
@@ -274,7 +274,7 @@
           breakpoint: 1199,
           settings: {
             arrows: false,
-            slidesToShow: 3,
+            slidesToShow: 4,
             dots: false,
           }
         },
@@ -282,16 +282,21 @@
           breakpoint: 991,
           settings: {
             arrows: false,
-            slidesToShow: 2
+            slidesToShow: 3
           }
         },
         {
           breakpoint: 767,
           settings: {
             arrows: false,
-            slidesToShow: 1,
-            slidesToScroll: 1,
-            swipeToSlide: false
+            slidesToShow: 2
+          }
+        },
+        {
+          breakpoint: 424,
+          settings: {
+            arrows: false,
+            slidesToShow: 1.2
           }
         }
       ]

@@ -267,23 +267,28 @@
                             {
                                 breakpoint: 1199,
                                 settings: {
-                                    slidesToShow: 3,
+                                    slidesToShow: 4,
                                     arrows: false
                                 }
                             },
                             {
                                 breakpoint: 991,
                                 settings: {
-                                    slidesToShow: 2,
+                                    slidesToShow: 3,
                                     arrows: false
                                 }
                             },
                             {
                                 breakpoint: 767,
                                 settings: {
-                                    slidesToShow: 1,
-                                    slidesToScroll: 1,
-                                    swipeToSlide: false,
+                                    slidesToShow: 2,
+                                    arrows: false
+                                }
+                            },
+                            {
+                                breakpoint: 424,
+                                settings: {
+                                    slidesToShow: 1.2,
                                     arrows: false
                                 }
                             }
