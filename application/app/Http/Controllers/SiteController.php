@@ -694,23 +694,7 @@ class SiteController extends Controller
 
         return response($svg, 200)->header('Content-Type', 'image/svg+xml');
     }
-    /*
-    public function getModalInfo(Request $request){
-        $couponId =  $request->couponId;
-        $coupon = Coupon::with('store')->where('id',$couponId)->first();
-        $couponImage = getFilePath('coupon') . '/' . $coupon->image;
-        $storeImage = getFilePath('store') . '/' . $coupon->store->image;
-        $storeName = $coupon->store->name;
-        $couponName = $coupon->title;
 
-        return response()->json([
-            'storeImage' => $storeImage,
-            'storeName' => $storeName,
-            'couponImage' => $couponImage,
-            'couponName' => $couponName,
-        ], 200);
-       
-    }*/
     public function getModalInfo(Request $request)
     {
         $couponId = $request->couponId;
@@ -736,27 +720,6 @@ class SiteController extends Controller
     }
 
     // for deal modal
-    /* 
-    public function getModalDealInfo(Request $request){
-        $dealId =  $request->dealId;
-        $deal = Deal::with('deal_category')->find($dealId);
-        // Check if deal exists
-        if (!$deal) {
-            return response()->json(['error' => 'Deal not found'], 404);
-        }
-
-        $dealImage = $deal->image ? asset(getFilePath('deal') . '/' . $deal->image) : null;
-        $dealCatImage = $deal->deal_category && $deal->deal_category->image ? asset(getFilePath('dealCategory') . '/' . $deal->deal_category->image) : null;
-        $dealCatName = $deal->deal_category->title ?? null;
-        $dealName = $deal->title ?? null;
-
-        return response()->json([
-            'dealImage' => $dealImage,
-            'dealCatImage' => $dealCatImage,
-            'dealCatName' => $dealCatName,
-            'dealName' => $dealName,
-        ], 200);
-    }*/
     public function getModalDealInfo(Request $request)
     {
         $request->validate([

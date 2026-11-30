@@ -296,38 +296,8 @@
         }
       ]
     });
-    // slider main
-    /*
-    $('.full-width-slider').slick({
-      slidesToShow: 1,
-      slidesToScroll: 1,
-      autoplaySpeed: 2500,
-      speed: 1000,
-      autoplay: true,
-      infinite: true,
-      fade: true, // Enable fade effect
-      cssEase: 'linear', // Smooth transition
-      pauseOnHover: true,
-      arrows: true,
-      prevArrow: '<button type="button" class="slick-prev"><i class="fas fa-long-arrow-alt-left"></i></button>',
-      nextArrow: '<button type="button" class="slick-next"><i class="fas fa-long-arrow-alt-right"></i></button>',
-      responsive: [
-          {
-              breakpoint: 1199,
-              settings: { arrows: false, slidesToShow: 1 }
-          },
-          {
-              breakpoint: 991,
-              settings: { arrows: false, slidesToShow: 1 }
-          },
-          {
-              breakpoint: 767,
-              settings: { arrows: false, slidesToShow: 1 }
-          }
-      ]
-    });
-    */
 
+    // full width banner slider
     $('.full-width-slider').slick({
       slidesToShow: 1,
       slidesToScroll: 1,

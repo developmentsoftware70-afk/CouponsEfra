@@ -1,23 +1,10 @@
 @php
     $blog = getContent('blog.content',true);
     $blogElements = getContent('blog.element',false,3);
-    $firstAd = App\Models\Ad::first();
 @endphp
 <!-- ==================== Blog Start Here ==================== -->
 <section class="blog section-bg-before bg-light py-20">
     <div class="container-fluid container-custom">
-        {{-- 
-        @if($firstAd)
-        <div class="long-add-wrap">
-           <div class="long-add-wrap--thumb">
-                <a href="{{@$firstAd->link}}" target="_blank">
-                    <img src="{{ getImage(getFilePath('adImage') . '/' . @$firstAd->image) }}" alt="">
-                </a>
-           </div>
-        </div>
-        @else
-        @endif
-         --}}
     @if(request()->route() && request()->route()->uri == '/')
     <div class="row">
       <div class="col-lg-12">
@@ -26,8 +13,6 @@
                   <h2 class="section-title mb-2 wow animate__animated animate__fadeInUp" data-wow-delay="0.2s">
                       {{__($blog->data_values->heading)}}
                   </h2>
-                  {{-- 
-                  <a href="{{route('blog')}}">@lang("View More")</a> --}}
               </div>
           </div>
       </div>

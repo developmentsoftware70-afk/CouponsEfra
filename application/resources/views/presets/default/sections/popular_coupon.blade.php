@@ -18,8 +18,6 @@
                         <h2 class="section-title mb-2 wow animate__animated animate__fadeInUp" data-wow-delay="0.2s">
                             {{ __($popularCoupon->data_values->heading) }}
                         </h2>
-                        {{-- 
-                        <a href="{{ route('popular.coupons') }}" class="view-more-link">@lang('View More')</a> --}}
                     </div>
                 </div>
             </div>
