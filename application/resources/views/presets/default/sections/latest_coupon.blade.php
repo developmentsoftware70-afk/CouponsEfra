@@ -20,10 +20,13 @@
         <div class="row">
             <div class="col-lg-12">
                 <div class="section-content" style="margin-bottom: 20px;">
-                    <div class="title-wrap">
-                        <h2 class="section-title mb-2 wow animate__animated animate__fadeInUp" data-wow-delay="0.2s">
+                    <div class="title-wrap d-flex justify-content-between align-items-center">
+                        <h2 class="section-title mb-0 wow animate__animated animate__fadeInUp" data-wow-delay="0.2s">
                             {{ __($latestCoupon->data_values->heading) }}
                         </h2>
+                        <a href="{{ route('latest.coupons') }}" class="pop-brands-view-all">
+                            @lang('View All') <i class="fas fa-arrow-right"></i>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -110,13 +113,6 @@
                 </div>
             </div>
         </div>
-
-        {{-- View More Link at Bottom Right --}}
-        <div class="row pt-2">
-            <div class="col-lg-12 text-end">
-                <a href="{{ route('latest.coupons') }}" class="view-more-link">@lang('View More')</a>
-            </div>
-        </div>
     </div>
 </section>
 
@@ -156,6 +152,28 @@
     padding: 0 10px;
 }
 
+/* Show 3 FULL cards aligned flush-left + clean peek of the 4th upcoming card on the right */
+.ck-latest-slider .slick-list {
+    padding: 0 9% 0 0 !important;
+    box-sizing: border-box;
+}
+@media (max-width: 1199px) {
+    .ck-latest-slider .slick-list {
+        padding: 0 12% 0 0 !important;
+    }
+}
+@media (max-width: 768px) {
+    .flash-deals-slider-wrap {
+        padding: 0 10px !important;
+    }
+    .ck-latest-slider .slick-list {
+        padding: 0 16% 0 0 !important;
+    }
+    .flash-deal-card-wrapper {
+        margin: 8px 6px !important;
+    }
+}
+
 .flash-card-link {
     text-decoration: none !important;
     display: block;
@@ -173,7 +191,10 @@
     background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
     border-radius: 20px;
     padding: 20px 20px;
-    height: 235px;
+    width: 100%;
+    aspect-ratio: 16 / 9.2;
+    height: auto;
+    min-height: 165px;
     position: relative;
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, 0.12);
@@ -194,6 +215,9 @@
     border: none !important;
     overflow: hidden !important;
     border-radius: 20px !important;
+    aspect-ratio: 16 / 9.2 !important;
+    height: auto !important;
+    min-height: 165px;
 }
 
 .flash-banner-only-card .flash-banner-only-img {
@@ -499,8 +523,10 @@
         font-size: 28px;
     }
     .flash-deal-card {
-        height: 210px;
-        padding: 16px 16px;
+        aspect-ratio: 16 / 9.2;
+        height: auto;
+        min-height: 155px;
+        padding: 14px 14px;
     }
     .flash-card-title {
         font-size: 16px;
@@ -517,13 +543,23 @@
     (function($) {
         "use strict";
 
-        // Slick Slider initialization for Flash Deals
+        // Slick Slider initialization for Flash Deals (Auto-scroll enabled)
         if ($('.ck-latest-slider').length > 0) {
             $('.ck-latest-slider').slick({
                 dots: false,
-                infinite: false,
+                infinite: true,
+                autoplay: true,
+                autoplaySpeed: 3000,
                 speed: 350,
-                slidesToShow: 3.2,
+                pauseOnHover: true,
+                pauseOnFocus: true,
+                draggable: true,
+                swipe: true,
+                swipeToSlide: true,
+                touchMove: true,
+                touchThreshold: 15,
+                cssEase: 'cubic-bezier(0.25, 1, 0.5, 1)',
+                slidesToShow: 3,
                 slidesToScroll: 1,
                 arrows: true,
                 prevArrow: '<button type="button" class="slick-prev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>',
@@ -532,22 +568,24 @@
                     {
                         breakpoint: 1200,
                         settings: {
-                            slidesToShow: 2.5,
+                            slidesToShow: 2,
                             arrows: true
                         }
                     },
                     {
                         breakpoint: 992,
                         settings: {
-                            slidesToShow: 2.1,
+                            slidesToShow: 2,
                             arrows: true
                         }
                     },
                     {
-                        breakpoint: 600,
+                        breakpoint: 768,
                         settings: {
-                            slidesToShow: 1.15,
-                            arrows: true
+                            slidesToShow: 1,
+                            slidesToScroll: 1,
+                            swipeToSlide: false,
+                            arrows: false
                         }
                     }
                 ]
@@ -606,8 +644,9 @@
             }
         });
 
-        // Subtle & Ultra-Slow Falling Snow Particles (Atmospheric Cloud Effect)
+        // Subtle & Ultra-Slow Falling Snow Particles (Atmospheric Cloud Effect: Disabled on mobile for 60fps performance)
         (function initSnowfall() {
+            if (window.innerWidth < 768) return;
             var canvas = document.getElementById('flashRainCanvas');
             if (!canvas) return;
             var ctx = canvas.getContext('2d');

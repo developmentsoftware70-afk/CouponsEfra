@@ -62,6 +62,12 @@
                         <span class="menu-title">@lang('Orders & Tracking')</span>
                     </a>
                 </li>
+                <li class="sidebar-menu-item {{menuActive('admin.postback.*')}}">
+                    <a href="{{route('admin.postback.index')}}" class="nav-link">
+                        <i class="menu-icon las la-exchange-alt"></i>
+                        <span class="menu-title">@lang('Postback Manager')</span>
+                    </a>
+                </li>
                 <li class="sidebar-menu-item {{menuActive('admin.payouts.*')}}">
                     <a href="{{route('admin.payouts.index')}}" class="nav-link ">
                         <i class="menu-icon las la-hand-holding-usd"></i>
@@ -73,6 +79,28 @@
                             <span class="badge badge--warning py-1 px-2 rounded-pill ms-auto">{{ $pendingPayoutsCount }}</span>
                         @endif
                     </a>
+                </li>
+                <li class="sidebar-menu-item sidebar-dropdown">
+                    <a href="javascript:void(0)" class="{{menuActive('admin.referral.*',3)}}">
+                        <i class="menu-icon las la-user-friends"></i>
+                        <span class="menu-title">@lang('Referral Program')</span>
+                    </a>
+                    <div class="sidebar-submenu {{menuActive('admin.referral.*',2)}} ">
+                        <ul>
+                            <li class="sidebar-menu-item {{menuActive('admin.referral.index')}} ">
+                                <a href="{{route('admin.referral.index')}}" class="nav-link">
+                                    <i class="menu-icon las la-dot-circle"></i>
+                                    <span class="menu-title">@lang('Referral Logs')</span>
+                                </a>
+                            </li>
+                            <li class="sidebar-menu-item {{menuActive('admin.referral.settings')}} ">
+                                <a href="{{route('admin.referral.settings')}}" class="nav-link">
+                                    <i class="menu-icon las la-dot-circle"></i>
+                                    <span class="menu-title">@lang('Referral Settings')</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
                 </li>
                 {{-- 
                 <li class="sidebar-menu-item  {{menuActive('admin.plan.*')}}">
@@ -145,6 +173,12 @@
             <span class="menu-title">@lang('Login Activities')</span>
         </a>
     </li>
+    <li class="sidebar-menu-item {{menuActive('admin.report.brand.clicks*')}}">
+        <a href="{{route('admin.report.brand.clicks')}}" class="nav-link">
+            <i class="menu-icon las la-mouse-pointer"></i>
+            <span class="menu-title">@lang('Brand Clicks Report')</span>
+        </a>
+    </li>
     <li class="sidebar-menu-item {{menuActive('admin.report.notification.history')}}">
         <a href="{{route('admin.report.notification.history')}}" class="nav-link">
             <i class="menu-icon las la-bell"></i>
@@ -166,6 +200,13 @@
     <a href="{{route('admin.frontend.manage.pages')}}" class="nav-link ">
         <i class="menu-icon la la-pager"></i>
         <span class="menu-title">@lang('Pages')</span>
+    </a>
+</li>
+
+<li class="sidebar-menu-item {{menuActive('admin.custom.sections.*')}}">
+    <a href="{{route('admin.custom.sections.index')}}" class="nav-link ">
+        <i class="menu-icon la la-plus-circle"></i>
+        <span class="menu-title">@lang('Custom Sections')</span>
     </a>
 </li>
 

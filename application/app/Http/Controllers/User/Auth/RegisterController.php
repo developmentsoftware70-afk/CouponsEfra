@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\AdminNotification;
 use App\Models\User;
 use App\Models\UserLogin;
+use App\Services\ReferralService;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Foundation\Auth\RegistersUsers;
 use Illuminate\Http\Request;
@@ -135,9 +136,9 @@ class RegisterController extends Controller
     {
         $general = gs();
 
-        $referBy = session()->get('reference');
+        $referBy = session()->get('reference') ?? request()->cookie('reference');
         if ($referBy) {
-            $referUser = User::where('username', $referBy)->first();
+            $referUser = User::where('referral_code', $referBy)->orWhere('username', $referBy)->first();
         } else {
             $referUser = null;
         }
@@ -146,10 +147,11 @@ class RegisterController extends Controller
         $user->email = strtolower(trim($data['email']));
         $user->password = Hash::make($data['password']);
         $user->username = trim($data['username']);
+        $user->referral_code = ReferralService::generateUniqueCode();
         $user->signup_type = $data['signup_type'];
         $user->organization_name = $data['organization_name'];
         $user->traffic_source = $data['traffic_source'];
-        $user->ref_by = $referUser ? $referUser->id : 0;
+        $user->ref_by = ($referUser && $referUser->id !== $user->id) ? $referUser->id : 0;
         $user->country_code = $data['country_code'];
         $user->mobile = $data['mobile_code'].$data['mobile'];
         $user->address = [
@@ -167,6 +169,9 @@ class RegisterController extends Controller
         $user->tv = 1;
         $user->save();
 
+        // Handle referral logging & link
+        ReferralService::handleRegistration($user, $referBy);
+
 
         $adminNotification = new AdminNotification();
         $adminNotification->user_id = $user->id;
@@ -175,34 +180,8 @@ class RegisterController extends Controller
         $adminNotification->save();
 
 
-        //Login Log Create
-        $ip = getRealIP();
-        $exist = UserLogin::where('user_ip',$ip)->first();
-        $userLogin = new UserLogin();
-
-        //Check exist or not
-        if ($exist) {
-            $userLogin->longitude =  $exist->longitude;
-            $userLogin->latitude =  $exist->latitude;
-            $userLogin->city =  $exist->city;
-            $userLogin->country_code = $exist->country_code;
-            $userLogin->country =  $exist->country;
-        }else{
-            $info = json_decode(json_encode(getIpInfo()), true);
-            $userLogin->longitude =  @implode(',',$info['long']);
-            $userLogin->latitude =  @implode(',',$info['lat']);
-            $userLogin->city =  @implode(',',$info['city']);
-            $userLogin->country_code = @implode(',',$info['code']);
-            $userLogin->country =  @implode(',', $info['country']);
-        }
-
-        $userAgent = osBrowser();
-        $userLogin->user_id = $user->id;
-        $userLogin->user_ip =  $ip;
-
-        $userLogin->browser = @$userAgent['browser'];
-        $userLogin->os = @$userAgent['os_platform'];
-        $userLogin->save();
+        // Login Log Create
+        UserLogin::recordLogin($user);
 
 
         return $user;

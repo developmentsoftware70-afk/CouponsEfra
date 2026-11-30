@@ -19,7 +19,7 @@
     align-items: center;
     justify-content: center;
     padding: 60px 20px;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 .corp-auth-card {

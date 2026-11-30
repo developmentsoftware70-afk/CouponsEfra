@@ -1,7 +1,5 @@
 <!--========================== Header section Start ==========================-->
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
-
 /* Main Header Container - 1:1 Replica */
 .header {
     background: #ffffff !important;
@@ -9,7 +7,7 @@
     top: 0 !important;
     width: 100% !important;
     z-index: 9999999 !important; /* Extremely high z-index */
-    font-family: 'Inter', sans-serif !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
     border-bottom: 1px solid #eaeaec !important; /* Faint gray bottom line */
     box-shadow: none !important; /* No shadow, just clean border */
     transform: none !important; /* Stop JS from moving it */
@@ -154,7 +152,7 @@
     box-shadow: none !important;
     padding: 0 !important; /* Natural starting position */
     margin: 0 !important;
-    font-family: 'Inter', sans-serif !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
     line-height: 44px !important;
 }
 .hero-search-bar input.form--control::placeholder {
@@ -965,7 +963,7 @@
         z-index: 99999999 !important;
         padding: 0 !important;
         margin: 0 !important;
-        font-family: 'Inter', sans-serif !important;
+        font-family: 'Plus Jakarta Sans', sans-serif !important;
     }
     .sidebar-menu-wrapper.show {
         transform: translateX(0) !important;

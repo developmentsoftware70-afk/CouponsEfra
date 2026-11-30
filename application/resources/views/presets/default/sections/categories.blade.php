@@ -203,14 +203,17 @@
 
 <section class="top-categories-section">
     <div class="container-fluid container-custom">
-        {{-- Section Header (Site Standard) --}}
+        {{-- Section Header: Heading on Left, View All on Top-Right --}}
         <div class="row">
             <div class="col-lg-12">
                 <div class="section-content">
-                    <div class="title-wrap">
-                        <h2 class="section-title mb-2 wow animate__animated animate__fadeInUp" data-wow-delay="0.2s">
+                    <div class="title-wrap d-flex justify-content-between align-items-center">
+                        <h2 class="section-title mb-0 wow animate__animated animate__fadeInUp" data-wow-delay="0.2s">
                             {{ __($popularCoupon->data_values->heading) }}
                         </h2>
+                        <a href="{{ route('categories') }}" class="pop-brands-view-all">
+                            @lang('View All') <i class="fas fa-arrow-right"></i>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -233,13 +236,6 @@
                 @endforeach
             </div>
         </div>
-
-        {{-- Bottom View More Link (Consistent with other sections) --}}
-        <div class="row pt-2">
-            <div class="col-lg-12 text-end">
-                <a href="{{ route('categories') }}" class="view-more-link">@lang('View More')</a>
-            </div>
-        </div>
     </div>
 </section>
 
@@ -258,6 +254,9 @@
                     slidesToShow: 8,
                     slidesToScroll: 2,
                     autoplay: false,
+                    speed: 300,
+                    touchThreshold: 15,
+                    cssEase: 'cubic-bezier(0.25, 1, 0.5, 1)',
                     infinite: totalItems > 8,
                     pauseOnHover: true,
                     pauseOnFocus: true,
@@ -298,17 +297,20 @@
                             breakpoint: 767,
                             settings: {
                                 slidesToShow: 4,
-                                slidesToScroll: 2,
-                                infinite: totalItems > 4
+                                slidesToScroll: 4,
+                                infinite: totalItems > 4,
+                                swipeToSlide: false,
+                                arrows: false
                             }
                         },
                         {
-                            breakpoint: 480,
+                            breakpoint: 575,
                             settings: {
-                                slidesToShow: 3.5,
-                                slidesToScroll: 1,
-                                arrows: false,
-                                infinite: false
+                                slidesToShow: 3,
+                                slidesToScroll: 3,
+                                infinite: totalItems > 3,
+                                swipeToSlide: false,
+                                arrows: false
                             }
                         }
                     ]

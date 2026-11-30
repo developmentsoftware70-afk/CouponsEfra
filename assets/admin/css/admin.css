@@ -1382,7 +1382,7 @@ html {
 }
 
 body {
-    font-family: "Maven Pro";
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     font-size: 1rem;
     padding: 0;
     margin: 0;

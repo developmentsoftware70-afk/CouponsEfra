@@ -134,35 +134,29 @@ class LoginController extends Controller
     {
         $user->tv = $user->ts == 1 ? 0 : 1;
         $user->save();
-        $ip = getRealIP();
-        $exist = UserLogin::where('user_ip',$ip)->first();
-        $userLogin = new UserLogin();
-        if ($exist) {
-            $userLogin->longitude =  $exist->longitude;
-            $userLogin->latitude =  $exist->latitude;
-            $userLogin->city =  $exist->city;
-            $userLogin->country_code = $exist->country_code;
-            $userLogin->country =  $exist->country;
-        }else{
-            $info = json_decode(json_encode(getIpInfo()), true);
-            $userLogin->longitude =  @implode(',',$info['long']);
-            $userLogin->latitude =  @implode(',',$info['lat']);
-            $userLogin->city =  @implode(',',$info['city']);
-            $userLogin->country_code = @implode(',',$info['code']);
-            $userLogin->country =  @implode(',', $info['country']);
-        }
 
-        $userAgent = osBrowser();
-        $userLogin->user_id = $user->id;
-        $userLogin->user_ip =  $ip;
-
-        $userLogin->browser = @$userAgent['browser'];
-        $userLogin->os = @$userAgent['os_platform'];
-        $userLogin->save();
+        UserLogin::recordLogin($user);
 
         \Cookie::queue('couponsefra_logged_in', '1', 60 * 24 * 30, '/', null, false, false);
 
-        $intendedUrl = session()->pull('url.intended');
+        // Support both modal login (intended_url input) and page redirect (session url.intended)
+        $requestedIntended = trim((string) $request->input('intended_url', ''));
+        $intendedUrl = null;
+        if ($requestedIntended !== '') {
+            // Strictly allow only safe relative paths or same-origin URLs (prevent open redirect)
+            $appHost = parse_url(url('/'), PHP_URL_HOST);
+            if (str_starts_with($requestedIntended, '/') && !str_starts_with($requestedIntended, '//')) {
+                $intendedUrl = url($requestedIntended);
+            } elseif (parse_url($requestedIntended, PHP_URL_HOST) === $appHost && in_array(parse_url($requestedIntended, PHP_URL_SCHEME), ['http', 'https'], true)) {
+                $intendedUrl = $requestedIntended;
+            }
+        }
+        if (!$intendedUrl) {
+            $intendedUrl = session()->pull('url.intended');
+        } else {
+            session()->forget('url.intended');
+        }
+
         if ($intendedUrl && $intendedUrl !== route('home') && $intendedUrl !== url('/') && $intendedUrl !== url()->to('/')) {
             return redirect()->to($intendedUrl);
         }

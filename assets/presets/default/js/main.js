@@ -45,12 +45,18 @@
     /*========================= Slick Slider Js Start ==============*/
     $('.testimonial-slider').slick({
       slidesToShow: 3,
-      slidesToScroll: 2,
-      autoplaySpeed: 2000,
-      speed: 1500,
+      slidesToScroll: 1,
+      autoplaySpeed: 3000,
+      speed: 400,
       autoplay: true,
-      pauseOnHover: false,
+      pauseOnHover: true,
       arrows: false,
+      draggable: true,
+      swipe: true,
+      swipeToSlide: true,
+      touchMove: true,
+      touchThreshold: 15,
+      cssEase: 'ease-out',
       prevArrow: '<button type="button" class="slick-prev"><i class="fas fa-long-arrow-alt-left"></i></button>',
       nextArrow: '<button type="button" class="slick-next"><i class="fas fa-long-arrow-alt-right"></i></button>',
       responsive: [
@@ -90,12 +96,15 @@
       slidesToShow: 3,
       slidesToScroll: 1,
       autoplaySpeed: 2500,
-      speed: 700,
+      speed: 350,
       autoplay: true,
       infinite: true,
       draggable: true,
+      swipe: true,
       swipeToSlide: true,
       touchMove: true,
+      touchThreshold: 15,
+      cssEase: 'cubic-bezier(0.25, 1, 0.5, 1)',
       pauseOnHover: true,
       arrows: false,
       prevArrow: '<button type="button" class="slick-prev"><i class="fas fa-long-arrow-alt-left"></i></button>',
@@ -137,10 +146,16 @@
       slidesToShow: 3,
       slidesToScroll: 1,
       autoplaySpeed: 2500,
-      speed: 1500,
+      speed: 350,
       autoplay: false,
       loop: false,
       infinite: false,
+      draggable: true,
+      swipe: true,
+      swipeToSlide: true,
+      touchMove: true,
+      touchThreshold: 15,
+      cssEase: 'cubic-bezier(0.25, 1, 0.5, 1)',
       pauseOnHover: true,
       arrows: true,
       prevArrow: '<button type="button" class="slick-prev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>',
@@ -182,7 +197,7 @@
       arrows: false,
       dots: true,
       infinite: true,
-      speed: 1000,
+      speed: 600,
       fade: true,
       cssEase: 'linear'
     });
@@ -191,7 +206,7 @@
       slidesToShow: 5,
       slidesToScroll: 1,
       autoplaySpeed: 2500,
-      speed: 700,
+      speed: 350,
       autoplay: true,
       infinite: true,
       pauseOnHover: true,
@@ -200,6 +215,8 @@
       swipe: true,
       swipeToSlide: true,
       touchMove: true,
+      touchThreshold: 15,
+      cssEase: 'cubic-bezier(0.25, 1, 0.5, 1)',
       dots: false,
       arrows: false,
       responsive: [
@@ -238,9 +255,9 @@
     $('.popular-slider').slick({
       slidesToShow: 4,
       slidesToScroll: 1,
-      autoplaySpeed: 2500,
-      speed: 700,
-      autoplay: true,
+      autoplaySpeed: 3000,
+      speed: 350,
+      autoplay: false,
       infinite: true,
       pauseOnHover: true,
       pauseOnFocus: true,
@@ -248,6 +265,8 @@
       swipe: true,
       swipeToSlide: true,
       touchMove: true,
+      touchThreshold: 15,
+      cssEase: 'cubic-bezier(0.25, 1, 0.5, 1)',
       dots: false,
       arrows: false,
       responsive: [
@@ -267,60 +286,29 @@
           }
         },
         {
-          breakpoint: 767,
+          breakpoint: 768,
           settings: {
             arrows: false,
-            slidesToShow: 2
-          }
-        },
-        {
-          breakpoint: 424,
-          settings: {
-            arrows: false,
-            slidesToShow: 1.2
+            slidesToShow: 2,
+            slidesToScroll: 1,
+            swipeToSlide: true
           }
         }
       ]
     });
-    // slider main
-    /*
-    $('.full-width-slider').slick({
-      slidesToShow: 1,
-      slidesToScroll: 1,
-      autoplaySpeed: 2500,
-      speed: 1000,
-      autoplay: true,
-      infinite: true,
-      fade: true, // Enable fade effect
-      cssEase: 'linear', // Smooth transition
-      pauseOnHover: true,
-      arrows: true,
-      prevArrow: '<button type="button" class="slick-prev"><i class="fas fa-long-arrow-alt-left"></i></button>',
-      nextArrow: '<button type="button" class="slick-next"><i class="fas fa-long-arrow-alt-right"></i></button>',
-      responsive: [
-          {
-              breakpoint: 1199,
-              settings: { arrows: false, slidesToShow: 1 }
-          },
-          {
-              breakpoint: 991,
-              settings: { arrows: false, slidesToShow: 1 }
-          },
-          {
-              breakpoint: 767,
-              settings: { arrows: false, slidesToShow: 1 }
-          }
-      ]
-    });
-    */
 
+    // full width banner slider
     $('.full-width-slider').slick({
       slidesToShow: 1,
       slidesToScroll: 1,
-      autoplaySpeed: 2500,
-      speed: 2000,
+      autoplaySpeed: 3000,
+      speed: 500,
       autoplay: true,
       loop: true,
+      draggable: true,
+      swipe: true,
+      touchThreshold: 15,
+      cssEase: 'ease-out',
       pauseOnHover: true,
       arrows: true,
       prevArrow: '<button type="button" class="slick-prev"><i class="fas fa-long-arrow-alt-left"></i></button>',
@@ -344,10 +332,14 @@
     $('.main-slider').slick({
       slidesToShow: 1,
       slidesToScroll: 1,
-      autoplaySpeed: 2500,
-      speed: 2000,
+      autoplaySpeed: 3000,
+      speed: 500,
       autoplay: true,
       loop: true,
+      draggable: true,
+      swipe: true,
+      touchThreshold: 15,
+      cssEase: 'ease-out',
       pauseOnHover: true,
       arrows: true,
       prevArrow: '<button type="button" class="slick-prev"><i class="fas fa-long-arrow-alt-left"></i></button>',
@@ -388,11 +380,14 @@
     $('.coupons-slider').slick({
       slidesToShow: 4,
       slidesToScroll: 1,
-      speed: 600,
+      speed: 350,
       autoplay: false,
       draggable: true,
+      swipe: true,
       swipeToSlide: true,
       touchMove: true,
+      touchThreshold: 15,
+      cssEase: 'cubic-bezier(0.25, 1, 0.5, 1)',
       pauseOnHover: true,
       arrows: true,
       dots: true,
@@ -476,27 +471,27 @@
   })
 
   /*========================= Header Sticky Js Start ==============*/
-  $(window).on('scroll', function () {
-    if ($(window).scrollTop() >= 300) {
-      $('.header').addClass('fixed-header');
+  var headerTicking = false;
+  window.addEventListener('scroll', function () {
+    if (!headerTicking) {
+      window.requestAnimationFrame(function () {
+        var top = window.pageYOffset || document.documentElement.scrollTop;
+        if (top >= 300) {
+          $('.header').addClass('fixed-header');
+        } else {
+          $('.header').removeClass('fixed-header');
+        }
+        headerTicking = false;
+      });
+      headerTicking = true;
     }
-    else {
-      $('.header').removeClass('fixed-header');
-    }
-  });
+  }, { passive: true });
 
   /*============================ Scroll To Top Icon Js Start =========*/
   var btn = $('.scroll-top');
-  $(window).scroll(function () {
-    if ($(window).scrollTop() > 300) {
-      btn.addClass('show');
-    } else {
-      btn.removeClass('show');
-    }
-  });
   btn.on('click', function (e) {
     e.preventDefault();
-    $('html, body').animate({ scrollTop: 0 }, '300');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
   /*============================ header menu show hide =========*/
@@ -531,28 +526,39 @@
     progressPath.style.strokeDashoffset = pathLength;
     progressPath.getBoundingClientRect();
     progressPath.style.transition = progressPath.style.WebkitTransition = 'stroke-dashoffset 10ms linear';
+    
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    window.addEventListener('resize', function () {
+      docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    }, { passive: true });
+
+    var progressTicking = false;
     var updateProgress = function () {
-      var scroll = $(window).scrollTop();
-      var height = $(document).height() - $(window).height();
-      var progress = pathLength - (scroll * pathLength / height);
-      progressPath.style.strokeDashoffset = progress;
-    }
-    updateProgress();
-    $(window).scroll(updateProgress);
-    var offset = 50;
-    var duration = 800;
-    jQuery(window).on('scroll', function () {
-      if (jQuery(this).scrollTop() > offset) {
-        jQuery(scrollTopbtn).addClass('show');
-      } else {
-        jQuery(scrollTopbtn).removeClass('show');
+      if (!progressTicking) {
+        window.requestAnimationFrame(function () {
+          var scroll = window.pageYOffset || document.documentElement.scrollTop;
+          if (docHeight <= 0) docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          var progress = pathLength - (scroll * pathLength / (docHeight || 1));
+          progressPath.style.strokeDashoffset = progress;
+          
+          if (scroll > 150) {
+            scrollTopbtn.classList.add('show');
+          } else {
+            scrollTopbtn.classList.remove('show');
+          }
+          progressTicking = false;
+        });
+        progressTicking = true;
       }
-    });
+    };
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    
     jQuery(scrollTopbtn).on('click', function (event) {
       event.preventDefault();
-      jQuery('html, body').animate({ scrollTop: 0 }, duration);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       return false;
-    })
+    });
   }
 
   $(".toggle-password-change").on('click', function () {
@@ -569,9 +575,12 @@
       icon.addClass("fa-eye-slash");
     }
   });
-  // wow js
+  // wow js: disabled on mobile phones to ensure buttery smooth 60fps scrolling
   if (window.location.pathname === '/' || window.location.pathname === '/index') {
-    new WOW().init();
+    new WOW({
+      mobile: false,
+      live: false
+    }).init();
   }
 
   // For Categories

@@ -5,7 +5,7 @@
         border: none !important;
         box-shadow: none !important;
         padding: 0 15px 0 0 !important;
-        font-family: 'Inter', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         top: 130px !important; /* Adjusted so it is not cut off by the header */
     }
     

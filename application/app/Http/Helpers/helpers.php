@@ -181,12 +181,51 @@ function getTemplates()
 function getPageSections($arr = false)
 {
     $jsonUrl = resource_path('views/') . str_replace('.', '/', activeTemplate()) . 'sections/builder/builder.json';
-    $sections = json_decode(file_get_contents($jsonUrl));
+    $sections = json_decode(file_get_contents($jsonUrl), true) ?: [];
+
+    try {
+        if (\Illuminate\Support\Facades\Schema::hasTable('custom_sections')) {
+            $customSections = \App\Models\CustomSection::where('status', 1)->get();
+            foreach ($customSections as $cs) {
+                $imgSize = match($cs->layout_type) {
+                    'banner_slider' => '1920x450',
+                    'promo_box'     => '800x400',
+                    default         => '400x300',
+                };
+
+                $sections[$cs->key] = [
+                    'builder'      => true,
+                    'no_selection' => false,
+                    'name'         => $cs->name . ' (Custom)',
+                    'is_custom'    => true,
+                    'layout_type'  => $cs->layout_type,
+                    'content'      => [
+                        'heading'    => 'text',
+                        'subheading' => 'text',
+                    ],
+                    'element'      => [
+                        'images' => [
+                            'item_image' => [
+                                'size' => $imgSize
+                            ]
+                        ],
+                        'title'         => 'text',
+                        'sale_tag'      => 'text',
+                        'cashback_text' => 'text',
+                        'link'          => 'text',
+                        'modal'         => true,
+                    ]
+                ];
+            }
+        }
+    } catch (\Throwable $e) {}
+
     if ($arr) {
-        $sections = json_decode(file_get_contents($jsonUrl), true);
         ksort($sections);
+        return $sections;
     }
-    return $sections;
+
+    return json_decode(json_encode($sections));
 }
 
 function getImage($image, $size = null)
@@ -317,14 +356,30 @@ function showDateTime($date, $format = 'M Y, h:i A')
 
 function getContent($dataKeys, $singleQuery = false, $limit = null, $orderById = false)
 {
-    $cacheVersion = \Illuminate\Support\Facades\Cache::get('frontend_cache_version');
-    if (!$cacheVersion) {
-        $cacheVersion = time();
-        \Illuminate\Support\Facades\Cache::forever('frontend_cache_version', $cacheVersion);
-    }
-    $cacheKey = "frontend_{$cacheVersion}_{$dataKeys}_" . ($singleQuery ? '1' : '0') . '_' . ($limit ?? 'all') . '_' . ($orderById ? '1' : '0');
+    try {
+        $cacheVersion = \Illuminate\Support\Facades\Cache::get('frontend_cache_version');
+        if (!$cacheVersion) {
+            $cacheVersion = time();
+            \Illuminate\Support\Facades\Cache::forever('frontend_cache_version', $cacheVersion);
+        }
+        $cacheKey = "frontend_{$cacheVersion}_{$dataKeys}_" . ($singleQuery ? '1' : '0') . '_' . ($limit ?? 'all') . '_' . ($orderById ? '1' : '0');
 
-    return \Illuminate\Support\Facades\Cache::remember($cacheKey, 86400, function () use ($dataKeys, $singleQuery, $limit, $orderById) {
+        return \Illuminate\Support\Facades\Cache::remember($cacheKey, 86400, function () use ($dataKeys, $singleQuery, $limit, $orderById) {
+            if ($singleQuery) {
+                return Frontend::where('data_keys', $dataKeys)->orderBy('id', 'desc')->first();
+            } else {
+                $article = Frontend::query();
+                $article->when($limit != null, function ($q) use ($limit) {
+                    return $q->limit($limit);
+                });
+                if ($orderById) {
+                    return $article->where('data_keys', $dataKeys)->orderBy('id')->get();
+                } else {
+                    return $article->where('data_keys', $dataKeys)->orderBy('id', 'desc')->get();
+                }
+            }
+        });
+    } catch (\Throwable $e) {
         if ($singleQuery) {
             return Frontend::where('data_keys', $dataKeys)->orderBy('id', 'desc')->first();
         } else {
@@ -338,7 +393,7 @@ function getContent($dataKeys, $singleQuery = false, $limit = null, $orderById =
                 return $article->where('data_keys', $dataKeys)->orderBy('id', 'desc')->get();
             }
         }
-    });
+    }
 }
 
 
@@ -482,8 +537,9 @@ function appendTrackingSource($link, $user = null, $orderId = null, $options = [
         // source is strictly username_userid
     }
 
-    // 1. Generate or retrieve unique click_id
+    // 1. Generate or retrieve unique click_id and distinct sub_id
     $clickId = $options['click_id'] ?? ('clk_' . time() . '_' . strtolower(\Illuminate\Support\Str::random(10)));
+    $subId   = $options['sub_id']   ?? (str_starts_with($clickId, 'clk_') ? ('sub_' . substr($clickId, 4)) : ('sub_' . time() . '_' . strtolower(\Illuminate\Support\Str::random(10))));
 
     // 2. Dynamic generation based on user, campaign, and merchant
     $siteName = config('app.name', 'CouponsEfra');
@@ -521,8 +577,8 @@ function appendTrackingSource($link, $user = null, $orderId = null, $options = [
         '%7Bclick_id%7D'                 => $clickId,
         '{irclid}'                       => $clickId,
         '%7Birclid%7D'                   => $clickId,
-        '{sub1}'                         => $userId,
-        '%7Bsub1%7D'                     => $userId,
+        '{sub1}'                         => $subId,
+        '%7Bsub1%7D'                     => $subId,
         '{sub2}'                         => $orderId ?? 0,
         '%7Bsub2%7D'                     => $orderId ?? 0,
         '{p1}'                           => $clickId,
@@ -534,6 +590,16 @@ function appendTrackingSource($link, $user = null, $orderId = null, $options = [
         '%7Busername%7D'                 => $cleanUsername,
         '{userId}'                       => $userId,
         '%7BuserId%7D'                   => $userId,
+        '{subid}'                        => $subId,
+        '%7Bsubid%7D'                    => $subId,
+        '{sub_id}'                       => $subId,
+        '%7Bsub_id%7D'                   => $subId,
+        '{aff_sub}'                      => $subId,
+        '%7Baff_sub%7D'                  => $subId,
+        '{sid}'                          => $subId,
+        '%7Bsid%7D'                      => $subId,
+        '{ascsubtag}'                    => $subId,
+        '%7Bascsubtag%7D'                => $subId,
         '%7Bp3%7D'                       => $orderId ?? 0,
     ];
 
@@ -551,21 +617,30 @@ function appendTrackingSource($link, $user = null, $orderId = null, $options = [
     }
 
     // Target tracking params: p1, sub1, p2, sub2, click_id, irclid, utm_source, utm_medium, utm_campaign, utm_term, source
+    // Along with merchant & network standards (Admitad, Cuelinks, Flipkart, Amazon, CJ, Rakuten, vCommission, ShareASale)
     $trackingParams = [
-        'username'     => $cleanUsername,
-        'user_id'      => (string) $userId,
-        'userId'       => (string) $userId,
-        'p1'           => $clickId,
-        'sub1'         => $clickId,
-        'p2'           => (string) ($orderId ?? 0),
-        'sub2'         => (string) ($orderId ?? 0),
         'click_id'     => $clickId,
         'irclid'       => $clickId,
+        'p1'           => $clickId,
+        'sub1'         => $subId,
+        'subid'        => $subId,       // Admitad, Cuelinks, EarnKaro
+        'sub_id'       => $subId,       // Involve Asia, HasOffers
+        'aff_sub'      => $subId,       // vCommission
+        'affExtParam1' => $subId,       // Flipkart
+        'ascsubtag'    => $subId,       // Amazon
+        'sid'          => $subId,       // Commission Junction (CJ)
+        'afftrack'     => $subId,       // ShareASale
+        'u1'           => $subId,       // Rakuten / LinkShare
         'utm_source'   => $utmSource,
         'utm_medium'   => $utmMedium,
         'utm_campaign' => $campaign,
         'utm_term'     => $utmTerm,
         'source'       => $trackingId,
+        'p2'           => (string) ($orderId ?? 0),
+        'sub2'         => (string) ($orderId ?? 0),
+        'username'     => $cleanUsername,
+        'user_id'      => (string) $userId,
+        'userId'       => (string) $userId,
     ];
 
     foreach ($trackingParams as $key => $val) {

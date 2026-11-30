@@ -5,7 +5,7 @@
         background-color: #f4f5f8; /* Light gray background */
         height: 100%;
         margin: 0;
-        font-family: 'Inter', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
     }
     .redirect-wrapper {
         display: flex;

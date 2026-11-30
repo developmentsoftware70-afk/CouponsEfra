@@ -102,6 +102,7 @@ Route::controller('SiteController')->group(function () {
     Route::get('/go/{id}', 'goStore')->name('coupon.redirect');
     Route::get('/deal/go/{id}', 'goDeal')->name('deal.redirect');
     Route::get('/slider/go/{id}', 'goSlider')->name('slider.redirect');
+    Route::get('/sitemap.xml', 'sitemap')->name('sitemap');
     Route::get('/{slug}', 'pages')->name('pages');
     Route::get('/', 'index')->name('home');
 });
@@ -121,4 +122,5 @@ Route::get('/api/check-auth', function () {
 
 // Merchant Order Webhook / Postback (GET & POST)
 Route::match(['get', 'post'], '/api/webhook/order', [WebhookController::class, 'handleMerchantCallback'])->name('webhook.order');
+Route::match(['get', 'post'], '/affiliate/postback', [WebhookController::class, 'handleMerchantCallback'])->name('affiliate.postback');
 

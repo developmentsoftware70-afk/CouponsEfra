@@ -15,7 +15,28 @@ return [
     |
     */
 
-    'default' => env('CACHE_DRIVER', 'file'),
+    'default' => (function() {
+        $driver = env('CACHE_DRIVER');
+        if ($driver) return $driver;
+
+        // Auto-detect if file cache directory is writable on Docker/Render Linux container
+        $cacheDir = __DIR__ . '/../storage/framework/cache/data';
+        if (!is_dir($cacheDir)) {
+            @mkdir($cacheDir, 0777, true);
+        }
+        @chmod($cacheDir, 0777);
+
+        // Test if a temporary file can actually be written by the web process
+        $testFile = $cacheDir . '/.test_write_' . uniqid();
+        $canWrite = @file_put_contents($testFile, '1');
+        if ($canWrite !== false) {
+            @unlink($testFile);
+            return 'file';
+        }
+
+        // If file cache cannot be written to disk (e.g. permission restriction on container), fallback to array driver
+        return 'array';
+    })(),
 
     /*
     |--------------------------------------------------------------------------

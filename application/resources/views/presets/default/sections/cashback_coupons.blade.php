@@ -15,11 +15,13 @@
         <div class="row">
             <div class="col-lg-12">
                 <div class="section-content">
-                    <div class="title-wrap">
-                        <h2 class="section-title mb-2 wow animate__animated animate__fadeInUp" data-wow-delay="0.2s">
+                    <div class="title-wrap d-flex justify-content-between align-items-center">
+                        <h2 class="section-title mb-0 wow animate__animated animate__fadeInUp" data-wow-delay="0.2s">
                             {{ __($cashbackCoupon->data_values->heading) }}
                         </h2>
-                       {{--  <a href="{{ route('cashback.coupons') }}" class="view-more-link">@lang('View More')</a> --}}
+                        <a href="{{ route('cashback.coupons') }}" class="pop-brands-view-all">
+                            @lang('View All') <i class="fas fa-arrow-right"></i>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -62,7 +64,17 @@
                                     <div class="ck-style-card wow animate__animated animate__fadeInUp" data-wow-delay="{{ 0.2 + ($index * 0.1) }}s" style="background: {{ $theme['bg'] }};">
                                         <div class="ck-card-left">
                                             <h3 class="ck-title">{{ __($item->title) }}</h3>
-                                            <p class="ck-subtitle">{{ Str::limit(html_entity_decode(strip_tags($item->description)), 40) }}</p>
+                                            @php
+                                                $rawDesc = strip_tags(html_entity_decode((string)$item->description));
+                                                $cleanDesc = preg_replace('/\bhttps?:\/\/\S+/i', '', $rawDesc);
+                                                $cleanDesc = preg_replace('/(?:\bbrief\b|\bpayment terms\b|\bterms\b|\btarget\b|\bnet \d+\b|\bcookie\b|\bgeo\b|\bpan india\b|\blp:).*/i', '', $cleanDesc);
+                                                $cleanDesc = trim(preg_replace('/\s+/', ' ', $cleanDesc));
+                                                if (strlen($cleanDesc) < 10) {
+                                                    $cleanDesc = @$item->store ? "Verified offers & deals on " . $item->store->name : "Exclusive limited time deal";
+                                                }
+                                                $cleanDesc = Str::limit($cleanDesc, 45);
+                                            @endphp
+                                            <p class="ck-subtitle">{{ $cleanDesc }}</p>
                                             <div class="ck-btn-wrap">
                                                 <span class="ck-btn">
                                                     @lang('Grab Deal')
@@ -99,12 +111,6 @@
                         @endforeach
                     </div>
                 </div>
-            </div>
-        </div>
-       
-        <div class="row pt-2">
-            <div class="col-lg-12 text-end">
-                <a href="{{ route('cashback.coupons') }}" class="view-more-link">@lang('View More')</a>
             </div>
         </div>
     </div>
