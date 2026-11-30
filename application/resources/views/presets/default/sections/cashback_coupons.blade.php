@@ -49,7 +49,7 @@
                                 @if(isset($item->is_background) && $item->is_background == 0 && $item->image)
                                     <div class="ck-style-card ck-banner-only-card wow animate__animated animate__fadeInUp" data-wow-delay="{{ 0.2 + ($index * 0.1) }}s">
                                         <img src="{{ getImage(getFilePath('coupon') . '/' . @$item->image) }}" alt="{{ __($item->title) }}" class="ck-banner-only-img" loading="lazy">
-                                        <button class="addToWishList" data-id="{{ $item->id }}" aria-label="@lang('Add to Wishlist')" style="position:absolute; top:12px; right:12px; background:rgba(0,0,0,0.4); color:#fff; border:none; border-radius:50%; width:30px; height:30px; z-index:5;">
+                                        <button class="addToWishList" data-id="{{ $item->id }}" style="position:absolute; top:12px; right:12px; background:rgba(0,0,0,0.4); color:#fff; border:none; border-radius:50%; width:30px; height:30px; z-index:5;">
                                             @if (auth()->check() && $item->wishlists->count() > 0)
                                                 <i class="fas fa-heart text-danger"></i>
                                             @else
@@ -82,7 +82,7 @@
                                             </div>
                                         </div>
                                         <div class="ck-card-right">
-                                            <button class="addToWishList" data-id="{{ $item->id }}" aria-label="@lang('Add to Wishlist')" style="position:absolute; top:20px; left:0; background:rgba(255,255,255,0.2); color:#fff; border:none; border-radius:50%; width:30px; height:30px; z-index:5;">
+                                            <button class="addToWishList" data-id="{{ $item->id }}" style="position:absolute; top:20px; left:0; background:rgba(255,255,255,0.2); color:#fff; border:none; border-radius:50%; width:30px; height:30px; z-index:5;">
                                                 @if (auth()->check() && $item->wishlists->count() > 0)
                                                     <i class="fas fa-heart"></i>
                                                 @else

@@ -224,7 +224,7 @@
             <div class="top-category-carousel">
                 @foreach($popularCouponElements as $item)
                 <div class="cat-squircle-item">
-                    <a href="{{ route('category.coupons', $item->id) }}" class="cat-squircle-card" title="{{ __($item->name) }}" aria-label="{{ __($item->name) }}">
+                    <a href="{{ route('category.coupons', $item->id) }}" class="cat-squircle-card" title="{{ __($item->name) }}">
                         <div class="cat-squircle-avatar">
                             <img src="{{ getImage(getFilePath('category') . '/' . $item->image) }}" alt="{{ __($item->name) }}" loading="lazy">
                         </div>

@@ -2203,16 +2203,3 @@ html {
     user-select: none;
     -webkit-user-select: none;
 }
-
-/* ========================================================
-   Performance: Disable blocking preloader overlay
-   ======================================================== */
-#loading {
-    display: none !important;
-    pointer-events: none !important;
-}
-
-/* Prevent slider flash before slick initialization */
-.full-width-slider:not(.slick-initialized) .slider-item:not(:first-child) {
-    display: none;
-}

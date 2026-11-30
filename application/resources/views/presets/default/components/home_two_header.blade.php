@@ -33,7 +33,7 @@
                         <ul>
                             @foreach( $socialIconElements as $item)
                             <li>
-                                <a href="{{$item->data_values->url}}" aria-label="Social link">
+                                <a href="{{$item->data_values->url}}">
                                @php echo $item->data_values->social_icon; @endphp
                                 </a> 
                             </li>

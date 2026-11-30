@@ -57,8 +57,8 @@
       touchMove: true,
       touchThreshold: 15,
       cssEase: 'ease-out',
-      prevArrow: '<button type="button" class="slick-prev" aria-label="Previous"><i class="fas fa-long-arrow-alt-left"></i></button>',
-      nextArrow: '<button type="button" class="slick-next" aria-label="Next"><i class="fas fa-long-arrow-alt-right"></i></button>',
+      prevArrow: '<button type="button" class="slick-prev"><i class="fas fa-long-arrow-alt-left"></i></button>',
+      nextArrow: '<button type="button" class="slick-next"><i class="fas fa-long-arrow-alt-right"></i></button>',
       responsive: [
         {
           breakpoint: 1199,
@@ -107,8 +107,8 @@
       cssEase: 'cubic-bezier(0.25, 1, 0.5, 1)',
       pauseOnHover: true,
       arrows: false,
-      prevArrow: '<button type="button" class="slick-prev" aria-label="Previous"><i class="fas fa-long-arrow-alt-left"></i></button>',
-      nextArrow: '<button type="button" class="slick-next" aria-label="Next"><i class="fas fa-long-arrow-alt-right"></i></button>',
+      prevArrow: '<button type="button" class="slick-prev"><i class="fas fa-long-arrow-alt-left"></i></button>',
+      nextArrow: '<button type="button" class="slick-next"><i class="fas fa-long-arrow-alt-right"></i></button>',
       responsive: [
         {
           breakpoint: 1199,
@@ -311,8 +311,8 @@
       cssEase: 'ease-out',
       pauseOnHover: true,
       arrows: true,
-      prevArrow: '<button type="button" class="slick-prev" aria-label="Previous"><i class="fas fa-long-arrow-alt-left"></i></button>',
-      nextArrow: '<button type="button" class="slick-next" aria-label="Next"><i class="fas fa-long-arrow-alt-right"></i></button>',
+      prevArrow: '<button type="button" class="slick-prev"><i class="fas fa-long-arrow-alt-left"></i></button>',
+      nextArrow: '<button type="button" class="slick-next"><i class="fas fa-long-arrow-alt-right"></i></button>',
       responsive: [
         {
           breakpoint: 1199,
@@ -342,8 +342,8 @@
       cssEase: 'ease-out',
       pauseOnHover: true,
       arrows: true,
-      prevArrow: '<button type="button" class="slick-prev" aria-label="Previous"><i class="fas fa-long-arrow-alt-left"></i></button>',
-      nextArrow: '<button type="button" class="slick-next" aria-label="Next"><i class="fas fa-long-arrow-alt-right"></i></button>',
+      prevArrow: '<button type="button" class="slick-prev"><i class="fas fa-long-arrow-alt-left"></i></button>',
+      nextArrow: '<button type="button" class="slick-next"><i class="fas fa-long-arrow-alt-right"></i></button>',
       responsive: [
         {
           breakpoint: 1199,
@@ -391,8 +391,8 @@
       pauseOnHover: true,
       arrows: true,
       dots: true,
-      prevArrow: '<button type="button" class="slick-prev" aria-label="Previous"><i class="fas fa-long-arrow-alt-left"></i></button>',
-      nextArrow: '<button type="button" class="slick-next" aria-label="Next"><i class="fas fa-long-arrow-alt-right"></i></button>',
+      prevArrow: '<button type="button" class="slick-prev"><i class="fas fa-long-arrow-alt-left"></i></button>',
+      nextArrow: '<button type="button" class="slick-next"><i class="fas fa-long-arrow-alt-right"></i></button>',
       responsive: [
         {
           breakpoint: 1199,
@@ -465,15 +465,10 @@
   *      End Document Ready function
   // ==========================================*/
   /*========================= Preloader Js Start =====================*/
-  var preloaderDismissed = false;
-  function dismissPreloader() {
-    if (!preloaderDismissed) {
-      preloaderDismissed = true;
-      $("#loading").fadeOut(150);
-    }
-  }
-  dismissPreloader();
-  $(window).on("load", dismissPreloader);
+
+  $(window).on("load", function () {
+    $("#loading").fadeOut();
+  })
 
   /*========================= Header Sticky Js Start ==============*/
   var headerTicking = false;
