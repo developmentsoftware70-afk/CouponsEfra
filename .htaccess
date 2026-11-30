@@ -14,15 +14,20 @@
     RewriteCond %{REQUEST_URI} (.+)/$
     RewriteRule ^ %1 [L,R=301]
 
+    # Block direct browser access to application directory
+    RewriteRule ^application(/.*)?$ - [F,L]
+
+    # Block direct browser access to hidden and sensitive files
+    <FilesMatch "^\.(env|git|htaccess|htpasswd|json|lock|md)">
+        Order allow,deny
+        Deny from all
+        Require all denied
+    </FilesMatch>
+
     # Send Requests To Front Controller...
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
-
-    <Files .env>
-        Order allow,deny
-        Deny from all
-    </Files>
 </IfModule>
 
 # ----------------------------------------------------------------------
