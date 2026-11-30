@@ -119,7 +119,10 @@
                                         <div class="ck-style-card wow animate__animated animate__fadeInUp" data-wow-delay="{{ 0.2 + ($index * 0.1) }}s" style="background: {{ $theme['bg'] }};">
                                             <div class="ck-card-left">
                                                 <h3 class="ck-title">{{ __($item->title) }}</h3>
-                                                <p class="ck-subtitle">{{ Str::limit(html_entity_decode(strip_tags($item->description)), 40) }}</p>
+                                                @php
+                                                    $cleanDesc = Str::limit(trim(preg_replace('/\bhttps?:\/\/\S+/i', '', strip_tags(html_entity_decode($item->description)))), 45);
+                                                @endphp
+                                                <p class="ck-subtitle">{{ $cleanDesc }}</p>
                                                 <div class="ck-btn-wrap">
                                                     <span class="ck-btn">
                                                         @lang('Grab Deal')
@@ -191,7 +194,10 @@
                                         <div class="ck-style-card wow animate__animated animate__fadeInUp" data-wow-delay="{{ 0.2 + ($index * 0.1) }}s" style="background: {{ $theme['bg'] }};">
                                             <div class="ck-card-left">
                                                 <h3 class="ck-title">{{ __($item->title) }}</h3>
-                                                <p class="ck-subtitle">{{ Str::limit(html_entity_decode(strip_tags($item->description)), 40) }}</p>
+                                                @php
+                                                    $cleanDesc = Str::limit(trim(preg_replace('/\bhttps?:\/\/\S+/i', '', strip_tags(html_entity_decode($item->description)))), 45);
+                                                @endphp
+                                                <p class="ck-subtitle">{{ $cleanDesc }}</p>
                                                 <div class="ck-btn-wrap">
                                                     <span class="ck-btn">
                                                         @lang('Grab Deal')
@@ -261,28 +267,23 @@
                             {
                                 breakpoint: 1199,
                                 settings: {
-                                    slidesToShow: 4,
+                                    slidesToShow: 3,
                                     arrows: false
                                 }
                             },
                             {
                                 breakpoint: 991,
                                 settings: {
-                                    slidesToShow: 3,
+                                    slidesToShow: 2,
                                     arrows: false
                                 }
                             },
                             {
                                 breakpoint: 767,
                                 settings: {
-                                    slidesToShow: 2,
-                                    arrows: false
-                                }
-                            },
-                            {
-                                breakpoint: 424,
-                                settings: {
-                                    slidesToShow: 1.2,
+                                    slidesToShow: 1,
+                                    slidesToScroll: 1,
+                                    swipeToSlide: false,
                                     arrows: false
                                 }
                             }

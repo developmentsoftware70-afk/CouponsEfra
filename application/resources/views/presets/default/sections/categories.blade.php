@@ -297,17 +297,20 @@
                             breakpoint: 767,
                             settings: {
                                 slidesToShow: 4,
-                                slidesToScroll: 2,
-                                infinite: totalItems > 4
+                                slidesToScroll: 4,
+                                infinite: totalItems > 4,
+                                swipeToSlide: false,
+                                arrows: false
                             }
                         },
                         {
-                            breakpoint: 480,
+                            breakpoint: 575,
                             settings: {
-                                slidesToShow: 3.5,
-                                slidesToScroll: 1,
-                                arrows: false,
-                                infinite: false
+                                slidesToShow: 3,
+                                slidesToScroll: 3,
+                                infinite: totalItems > 3,
+                                swipeToSlide: false,
+                                arrows: false
                             }
                         }
                     ]
