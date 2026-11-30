@@ -57,40 +57,46 @@ class SiteController extends Controller
     }
 
     public function index(){
-        $reference = @$_GET['reference'];
-        if ($reference) {
-            session()->put('reference', $reference);
-        }
-        if (empty($reference)) {
-            session()->forget('reference');
-        }
+        try {
+            $reference = @$_GET['reference'];
+            if ($reference) {
+                session()->put('reference', $reference);
+            }
+            if (empty($reference)) {
+                session()->forget('reference');
+            }
 
-        $pageTitle = 'Home';
-        $activeTemplate = $this->activeTemplate;
-        $sections = Cache::remember("page_home_sections_{$activeTemplate}", 3600, function () use ($activeTemplate) {
-            return Page::where('tempname', $activeTemplate)->where('slug', '/')->first();
-        });
-        $categories = Cache::remember('home_categories_top4', 1800, function () {
-            return Category::where('status', 1)->latest()->limit(4)->get();
-        });
-        $slider = Cache::remember('home_sliders_active', 1800, function () {
-            return Slider::where('status', '1')->get();
-        });
-
-        // Record real-time impressions once per user session to avoid heavy blocking SQL writes on every page view
-        if (!session()->has('home_impressions_recorded')) {
-            session()->put('home_impressions_recorded', true);
-            $homeCoupons = Cache::remember('home_coupon_ids_12', 1800, function () {
-                return Coupon::where('status', 1)->latest()->take(12)->pluck('id')->all();
+            $pageTitle = 'Home';
+            $activeTemplate = $this->activeTemplate;
+            $sections = Cache::remember("page_home_sections_{$activeTemplate}", 3600, function () use ($activeTemplate) {
+                return Page::where('tempname', $activeTemplate)->where('slug', '/')->first();
             });
-            $homeDeals = Cache::remember('home_deal_ids_12', 1800, function () {
-                return Deal::where('status', 1)->latest()->take(12)->pluck('id')->all();
+            $categories = Cache::remember('home_categories_top4', 1800, function () {
+                return Category::where('status', 1)->latest()->limit(4)->get();
             });
-            $this->recordImpressions($homeCoupons, 'coupon');
-            $this->recordImpressions($homeDeals, 'deal');
-        }
+            $slider = Cache::remember('home_sliders_active', 1800, function () {
+                return Slider::where('status', '1')->get();
+            });
 
-        return view($this->activeTemplate . 'home', compact('pageTitle','sections','categories','slider'));
+            // Record real-time impressions once per user session to avoid heavy blocking SQL writes on every page view
+            if (!session()->has('home_impressions_recorded')) {
+                session()->put('home_impressions_recorded', true);
+                $homeCoupons = Cache::remember('home_coupon_ids_12', 1800, function () {
+                    return Coupon::where('status', 1)->latest()->take(12)->pluck('id')->all();
+                });
+                $homeDeals = Cache::remember('home_deal_ids_12', 1800, function () {
+                    return Deal::where('status', 1)->latest()->take(12)->pluck('id')->all();
+                });
+                $this->recordImpressions($homeCoupons, 'coupon');
+                $this->recordImpressions($homeDeals, 'deal');
+            }
+
+            $rendered = view($this->activeTemplate . 'home', compact('pageTitle','sections','categories','slider'))->render();
+            return response($rendered);
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::error('Home Error: ' . $e->getMessage(), ['file' => $e->getFile(), 'line' => $e->getLine()]);
+            return response("<h1>500 Error Diagnostic</h1><p><b>Message:</b> " . htmlspecialchars($e->getMessage()) . "</p><p><b>File:</b> " . htmlspecialchars($e->getFile()) . ":" . $e->getLine() . "</p><pre>" . htmlspecialchars($e->getTraceAsString()) . "</pre>", 500);
+        }
     }
 
     public function pages($slug)
