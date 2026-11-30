@@ -40,7 +40,7 @@
                         $itemImg = getImage('assets/images/frontend/' . $secKey . '/' . @$item->data_values->item_image, '400x300');
                     @endphp
                     <div class="custom-grid-item">
-                        <a href="{{ $itemLink }}" class="custom-brand-card">
+                        <a href="{{ $itemLink }}" class="custom-brand-card" aria-label="{{ $itemTitle ?? 'Brand' }}">
                             <div class="custom-brand-tag">
                                 {{ __($itemTag) }}
                             </div>
@@ -73,7 +73,7 @@
                         $itemImg = getImage('assets/images/frontend/' . $secKey . '/' . @$item->data_values->item_image, '1920x450');
                     @endphp
                     <div class="col-md-6 col-12">
-                        <a href="{{ $itemLink }}" class="d-block overflow-hidden rounded-3 border shadow-sm" target="_blank">
+                        <a href="{{ $itemLink }}" class="d-block overflow-hidden rounded-3 border shadow-sm" target="_blank" aria-label="{{ $itemTitle ?? 'Banner' }}">
                             <img src="{{ $itemImg }}" alt="{{ $itemTitle }}" class="img-fluid w-100" style="object-fit: cover;">
                         </a>
                     </div>

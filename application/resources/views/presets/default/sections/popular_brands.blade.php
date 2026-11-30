@@ -386,7 +386,7 @@
         <div class="pop-brands-grid-responsive">
             @foreach($homepageBrands as $brand)
             <div class="pop-brand-grid-item">
-                <a href="{{ $brand->link }}" class="pop-brand-card">
+                <a href="{{ $brand->link }}" class="pop-brand-card" aria-label="{{ __($brand->name) }}">
                     <div class="pop-brand-tag">
                         {{ __($brand->sale_tag) }}
                     </div>
