@@ -1286,38 +1286,68 @@ h4.n15-color a {
     }
 }
 
-/* --- MOBILE RESPONSIVENESS (Up to 767px) --- */
-@media (max-width: 767px) {
+/* --- MOBILE RESPONSIVENESS (Up to 768px) --- */
+@media (max-width: 768px) {
+    .top-brand-slider .slick-list,
+    .popular-slider .slick-list {
+        padding: 0 16% 0 0 !important;
+        box-sizing: border-box;
+    }
+
     .ck-style-card {
-        aspect-ratio: 16 / 10.5;
+        aspect-ratio: 16 / 9.5;
         height: auto;
-        min-height: 140px;
-        margin: 5px;
+        min-height: 145px;
+        margin: 6px 4px;
+        border-radius: 16px;
         align-items: stretch;
+        padding: 12px 14px;
+        overflow: hidden;
+    }
+
+    .ck-banner-only-card {
+        aspect-ratio: 16 / 9.5 !important;
+        height: auto !important;
+        min-height: 145px !important;
+        border-radius: 16px !important;
     }
 
     .ck-card-left {
         flex: 0 0 65%;
-        padding: 10px;
+        padding: 4px 8px 4px 0;
         display: flex;
         flex-direction: column;
-        justify-content: center;
+        justify-content: space-between;
+        z-index: 2;
     }
 
     .ck-card-right {
         flex: 0 0 35%;
         height: 100%;
         position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2;
     }
 
     .ck-title {
-        font-size: 14px;
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.25;
+        color: #fff;
+        margin-bottom: 4px;
+        display: -webkit-box;
         -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
     }
 
     .ck-subtitle {
-        font-size: 10px;
-        margin-bottom: 5px;
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 6px;
+        line-height: 1.35;
         -webkit-line-clamp: 2;
         display: -webkit-box;
         -webkit-box-orient: vertical;
@@ -1325,13 +1355,19 @@ h4.n15-color a {
     }
 
     .ck-btn-wrap {
-        margin-top: 5px;
+        margin-top: auto;
     }
 
     .ck-btn {
-        font-size: 10px;
-        padding: 4px 8px;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 6px 14px;
+        border-radius: 20px;
+        background: #0047ff;
+        color: #fff;
         white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
     }
 
     .ck-btn-icon {
@@ -1340,37 +1376,49 @@ h4.n15-color a {
     }
 
     .ck-image-wrap {
-        position: absolute !important;
-        bottom: 0 !important;
-        right: 0 !important;
+        position: relative !important;
         width: 100% !important;
         height: 100% !important;
         display: flex !important;
         align-items: center !important;
         justify-content: center !important;
-        padding-right: 10px !important;
+        padding: 0 !important;
+        padding-top: 14px !important;
     }
 
     .ck-image-wrap img {
-        max-width: 65px !important;
-        max-height: 65px !important;
+        max-width: 80px !important;
+        max-height: 70px !important;
+        object-fit: contain;
+        background: #fff;
+        padding: 4px 6px;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.12);
     }
 
     .ck-badge {
-        font-size: 8px;
-        padding: 3px 6px;
-        top: 8px !important;
-        right: 8px !important;
+        font-size: 9px;
+        font-weight: 700;
+        padding: 3px 8px;
+        top: 6px !important;
+        right: 6px !important;
         position: absolute !important;
+        border-radius: 10px;
+        white-space: nowrap;
         z-index: 10 !important;
     }
 
     .ck-card-right .addToWishList {
-        width: 20px !important;
-        height: 20px !important;
-        top: 8px !important;
-        left: -5px !important;
+        width: 26px !important;
+        height: 26px !important;
+        top: 6px !important;
+        left: 0 !important;
         position: absolute !important;
+        border-radius: 50% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        background: rgba(255,255,255,0.25) !important;
         z-index: 10 !important;
     }
 

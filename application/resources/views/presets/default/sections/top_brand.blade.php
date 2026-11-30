@@ -120,7 +120,14 @@
                                             <div class="ck-card-left">
                                                 <h3 class="ck-title">{{ __($item->title) }}</h3>
                                                 @php
-                                                    $cleanDesc = Str::limit(trim(preg_replace('/\bhttps?:\/\/\S+/i', '', strip_tags(html_entity_decode($item->description)))), 45);
+                                                    $rawDesc = strip_tags(html_entity_decode((string)$item->description));
+                                                    $cleanDesc = preg_replace('/\bhttps?:\/\/\S+/i', '', $rawDesc);
+                                                    $cleanDesc = preg_replace('/(?:\bbrief\b|\bpayment terms\b|\bterms\b|\btarget\b|\bnet \d+\b|\bcookie\b|\bgeo\b|\bpan india\b|\blp:).*/i', '', $cleanDesc);
+                                                    $cleanDesc = trim(preg_replace('/\s+/', ' ', $cleanDesc));
+                                                    if (strlen($cleanDesc) < 10) {
+                                                        $cleanDesc = @$item->store ? "Verified offers & deals on " . $item->store->name : "Exclusive limited time deal";
+                                                    }
+                                                    $cleanDesc = Str::limit($cleanDesc, 45);
                                                 @endphp
                                                 <p class="ck-subtitle">{{ $cleanDesc }}</p>
                                                 <div class="ck-btn-wrap">
@@ -195,7 +202,14 @@
                                             <div class="ck-card-left">
                                                 <h3 class="ck-title">{{ __($item->title) }}</h3>
                                                 @php
-                                                    $cleanDesc = Str::limit(trim(preg_replace('/\bhttps?:\/\/\S+/i', '', strip_tags(html_entity_decode($item->description)))), 45);
+                                                    $rawDesc = strip_tags(html_entity_decode((string)$item->description));
+                                                    $cleanDesc = preg_replace('/\bhttps?:\/\/\S+/i', '', $rawDesc);
+                                                    $cleanDesc = preg_replace('/(?:\bbrief\b|\bpayment terms\b|\bterms\b|\btarget\b|\bnet \d+\b|\bcookie\b|\bgeo\b|\bpan india\b|\blp:).*/i', '', $cleanDesc);
+                                                    $cleanDesc = trim(preg_replace('/\s+/', ' ', $cleanDesc));
+                                                    if (strlen($cleanDesc) < 10) {
+                                                        $cleanDesc = @$item->store ? "Verified offers & deals on " . $item->store->name : "Exclusive limited time deal";
+                                                    }
+                                                    $cleanDesc = Str::limit($cleanDesc, 45);
                                                 @endphp
                                                 <p class="ck-subtitle">{{ $cleanDesc }}</p>
                                                 <div class="ck-btn-wrap">
@@ -279,16 +293,11 @@
                                 }
                             },
                             {
-                                breakpoint: 767,
+                                breakpoint: 768,
                                 settings: {
-                                    slidesToShow: 2,
-                                    arrows: false
-                                }
-                            },
-                            {
-                                breakpoint: 424,
-                                settings: {
-                                    slidesToShow: 1.2,
+                                    slidesToShow: 1,
+                                    slidesToScroll: 1,
+                                    swipeToSlide: false,
                                     arrows: false
                                 }
                             }
