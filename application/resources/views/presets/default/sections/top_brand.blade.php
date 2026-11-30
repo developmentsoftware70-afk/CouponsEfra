@@ -88,169 +88,251 @@
             </div>
         </div>
 
-        {{-- Row 1: Popular Brand Coupons Slider (No <> buttons, manual drag/swipe) --}}
-        @if($featuredCouponsData && $featuredCouponsData->count() > 0)
-        <div class="row">
-            <div class="col-md-12">
-                <div class="slider-wrapper">
-                    <div class="top-brand-slider">
-                        @foreach ($featuredCouponsData as $index => $item)
-                            @php
-                                $theme = $ckTheme[3];
-                            @endphp
-                            <div class="slick-slide-inner">
-                                <a href="{{ route('coupon.details', $item->slug ?? $item->id) }}" class="getCoupon ck-style-card-link"
-                                    data-id="{{ $item->id }}" data-slug="{{ $item->slug }}">
-                                    @if(isset($item->is_background) && $item->is_background == 0 && $item->image)
-                                        <div class="ck-style-card ck-banner-only-card wow animate__animated animate__fadeInUp" data-wow-delay="{{ 0.2 + ($index * 0.1) }}s">
-                                            <img src="{{ getImage(getFilePath('coupon') . '/' . @$item->image) }}" alt="{{ __($item->title) }}" class="ck-banner-only-img" loading="lazy">
-                                            <button class="addToWishList" data-id="{{ $item->id }}" style="position:absolute; top:12px; right:12px; background:rgba(0,0,0,0.4); color:#fff; border:none; border-radius:50%; width:30px; height:30px; z-index:5;">
-                                                @if (auth()->check() && $item->wishlists->count() > 0)
-                                                    <i class="fas fa-heart text-danger"></i>
-                                                @else
-                                                    <i class="far fa-heart"></i>
-                                                @endif
-                                            </button>
-                                            <span class="flash-banner-grab-deal-btn">
+        {{-- MOBILE ONLY: Static 2x2 Grid (4 Cards - No Scroll/Slider) --}}
+        <div class="top-brands-mobile-grid d-block d-md-none">
+            <div class="row g-2">
+                @php
+                    $mobile4Cards = $topBrandCoupons->slice(0, 4);
+                @endphp
+                @foreach ($mobile4Cards as $index => $item)
+                    @php
+                        $theme = $ckTheme[$index % count($ckTheme)];
+                    @endphp
+                    <div class="col-6">
+                        <a href="{{ route('coupon.details', $item->slug ?? $item->id) }}" class="getCoupon ck-style-card-link d-block"
+                            data-id="{{ $item->id }}" data-slug="{{ $item->slug }}">
+                            @if(isset($item->is_background) && $item->is_background == 0 && $item->image)
+                                <div class="ck-style-card ck-banner-only-card">
+                                    <img src="{{ getImage(getFilePath('coupon') . '/' . @$item->image) }}" alt="{{ __($item->title) }}" class="ck-banner-only-img" loading="lazy">
+                                    <button class="addToWishList" data-id="{{ $item->id }}">
+                                        @if (auth()->check() && $item->wishlists->count() > 0)
+                                            <i class="fas fa-heart text-danger"></i>
+                                        @else
+                                            <i class="far fa-heart"></i>
+                                        @endif
+                                    </button>
+                                    <span class="flash-banner-grab-deal-btn">
+                                        @lang('Grab Deal')
+                                    </span>
+                                </div>
+                            @else
+                                <div class="ck-style-card" style="background: {{ $theme['bg'] }};">
+                                    <div class="ck-card-left">
+                                        <h3 class="ck-title">{{ __($item->title) }}</h3>
+                                        @php
+                                            $rawDesc = strip_tags(html_entity_decode((string)$item->description));
+                                            $cleanDesc = preg_replace('/\bhttps?:\/\/\S+/i', '', $rawDesc);
+                                            $cleanDesc = preg_replace('/(?:\bbrief\b|\bpayment terms\b|\bterms\b|\btarget\b|\bnet \d+\b|\bcookie\b|\bgeo\b|\bpan india\b|\blp:).*/i', '', $cleanDesc);
+                                            $cleanDesc = trim(preg_replace('/\s+/', ' ', $cleanDesc));
+                                            if (strlen($cleanDesc) < 10) {
+                                                $cleanDesc = @$item->store ? "Verified offers & deals on " . $item->store->name : "Exclusive limited time deal";
+                                            }
+                                            $cleanDesc = Str::limit($cleanDesc, 26);
+                                        @endphp
+                                        <p class="ck-subtitle">{{ $cleanDesc }}</p>
+                                        <div class="ck-btn-wrap">
+                                            <span class="ck-btn">
                                                 @lang('Grab Deal')
                                             </span>
                                         </div>
-                                    @else
-                                        <div class="ck-style-card wow animate__animated animate__fadeInUp" data-wow-delay="{{ 0.2 + ($index * 0.1) }}s" style="background: {{ $theme['bg'] }};">
-                                            <div class="ck-card-left">
-                                                <h3 class="ck-title">{{ __($item->title) }}</h3>
-                                                @php
-                                                    $rawDesc = strip_tags(html_entity_decode((string)$item->description));
-                                                    $cleanDesc = preg_replace('/\bhttps?:\/\/\S+/i', '', $rawDesc);
-                                                    $cleanDesc = preg_replace('/(?:\bbrief\b|\bpayment terms\b|\bterms\b|\btarget\b|\bnet \d+\b|\bcookie\b|\bgeo\b|\bpan india\b|\blp:).*/i', '', $cleanDesc);
-                                                    $cleanDesc = trim(preg_replace('/\s+/', ' ', $cleanDesc));
-                                                    if (strlen($cleanDesc) < 10) {
-                                                        $cleanDesc = @$item->store ? "Verified offers & deals on " . $item->store->name : "Exclusive limited time deal";
-                                                    }
-                                                    $cleanDesc = Str::limit($cleanDesc, 45);
-                                                @endphp
-                                                <p class="ck-subtitle">{{ $cleanDesc }}</p>
-                                                <div class="ck-btn-wrap">
-                                                    <span class="ck-btn">
-                                                        @lang('Grab Deal')
-                                                    </span>
-                                                </div>
-                                            </div>
-                                            <div class="ck-card-right">
-                                                <button class="addToWishList" data-id="{{ $item->id }}" style="position:absolute; top:20px; left:0; background:rgba(255,255,255,0.2); color:#fff; border:none; border-radius:50%; width:30px; height:30px; z-index:5;">
-                                                    @if (auth()->check() && $item->wishlists->count() > 0)
-                                                        <i class="fas fa-heart"></i>
-                                                    @else
-                                                        <i class="far fa-heart"></i>
-                                                    @endif
-                                                </button>
-                                                <div class="ck-badge" style="background: {{ $theme['badge'] }}; color: #000;">
-                                                    @if($item->is_cashback == 1)
-                                                        {{ $item->cashback_amount }}@lang('% Cash Back')
-                                                    @else 
-                                                        @lang('New')
-                                                    @endif
-                                                </div>
-                                                <div class="ck-image-wrap">
-                                                    @if($item->image)
-                                                    <img src="{{ getImage(getFilePath('coupon') . '/' . @$item->image) }}" alt="@lang('Coupon Image')" loading="lazy">
-                                                    @elseif($item->store && $item->store->image)
-                                                    <img src="{{ getImage(getFilePath('store') . '/' . @$item->store->image) }}" alt="" loading="lazy">
-                                                    @endif
-                                                </div>
-                                            </div>
+                                    </div>
+                                    <div class="ck-card-right">
+                                        <button class="addToWishList" data-id="{{ $item->id }}">
+                                            @if (auth()->check() && $item->wishlists->count() > 0)
+                                                <i class="fas fa-heart"></i>
+                                            @else
+                                                <i class="far fa-heart"></i>
+                                            @endif
+                                        </button>
+                                        <div class="ck-badge" style="background: {{ $theme['badge'] }}; color: #000;">
+                                            @if($item->is_cashback == 1)
+                                                {{ $item->cashback_amount }}@lang('% Off')
+                                            @else 
+                                                @lang('New')
+                                            @endif
                                         </div>
-                                    @endif
-                                </a>
-                            </div>
-                        @endforeach
+                                        <div class="ck-image-wrap">
+                                            @if($item->image)
+                                                <img src="{{ getImage(getFilePath('coupon') . '/' . @$item->image) }}" alt="@lang('Coupon Image')" loading="lazy">
+                                            @elseif($item->store && $item->store->image)
+                                                <img src="{{ getImage(getFilePath('store') . '/' . @$item->store->image) }}" alt="" loading="lazy">
+                                            @endif
+                                        </div>
+                                    </div>
+                                </div>
+                            @endif
+                        </a>
                     </div>
-                </div>
+                @endforeach
             </div>
         </div>
-        @endif
 
-        {{-- Row 2: Exclusive Brand Coupons Slider (No <> buttons, manual drag/swipe) --}}
-        @if($exlusivesCouponsData && $exlusivesCouponsData->count() > 0)
-        <div class="row mt-3">
-            <div class="col-md-12">
-                <div class="slider-wrapper">
-                    <div class="top-brand-slider">
-                        @foreach ($exlusivesCouponsData as $index => $item)
-                            @php
-                                $theme = $ckTheme[0];
-                            @endphp
-                            <div class="slick-slide-inner">
-                                <a href="{{ route('coupon.details', $item->slug ?? $item->id) }}" class="getCoupon ck-style-card-link"
-                                    data-id="{{ $item->id }}" data-slug="{{ $item->slug }}">
-                                    @if(isset($item->is_background) && $item->is_background == 0 && $item->image)
-                                        <div class="ck-style-card ck-banner-only-card wow animate__animated animate__fadeInUp" data-wow-delay="{{ 0.2 + ($index * 0.1) }}s">
-                                            <img src="{{ getImage(getFilePath('coupon') . '/' . @$item->image) }}" alt="{{ __($item->title) }}" class="ck-banner-only-img" loading="lazy">
-                                            <button class="addToWishList" data-id="{{ $item->id }}" style="position:absolute; top:12px; right:12px; background:rgba(0,0,0,0.4); color:#fff; border:none; border-radius:50%; width:30px; height:30px; z-index:5;">
-                                                @if (auth()->check() && $item->wishlists->count() > 0)
-                                                    <i class="fas fa-heart text-danger"></i>
-                                                @else
-                                                    <i class="far fa-heart"></i>
-                                                @endif
-                                            </button>
-                                            <span class="flash-banner-grab-deal-btn">
-                                                @lang('Grab Deal')
-                                            </span>
-                                        </div>
-                                    @else
-                                        <div class="ck-style-card wow animate__animated animate__fadeInUp" data-wow-delay="{{ 0.2 + ($index * 0.1) }}s" style="background: {{ $theme['bg'] }};">
-                                            <div class="ck-card-left">
-                                                <h3 class="ck-title">{{ __($item->title) }}</h3>
-                                                @php
-                                                    $rawDesc = strip_tags(html_entity_decode((string)$item->description));
-                                                    $cleanDesc = preg_replace('/\bhttps?:\/\/\S+/i', '', $rawDesc);
-                                                    $cleanDesc = preg_replace('/(?:\bbrief\b|\bpayment terms\b|\bterms\b|\btarget\b|\bnet \d+\b|\bcookie\b|\bgeo\b|\bpan india\b|\blp:).*/i', '', $cleanDesc);
-                                                    $cleanDesc = trim(preg_replace('/\s+/', ' ', $cleanDesc));
-                                                    if (strlen($cleanDesc) < 10) {
-                                                        $cleanDesc = @$item->store ? "Verified offers & deals on " . $item->store->name : "Exclusive limited time deal";
-                                                    }
-                                                    $cleanDesc = Str::limit($cleanDesc, 45);
-                                                @endphp
-                                                <p class="ck-subtitle">{{ $cleanDesc }}</p>
-                                                <div class="ck-btn-wrap">
-                                                    <span class="ck-btn">
-                                                        @lang('Grab Deal')
-                                                    </span>
-                                                </div>
-                                            </div>
-                                            <div class="ck-card-right">
-                                                <button class="addToWishList" data-id="{{ $item->id }}" style="position:absolute; top:20px; left:0; background:rgba(255,255,255,0.2); color:#fff; border:none; border-radius:50%; width:30px; height:30px; z-index:5;">
+        {{-- DESKTOP ONLY: 2 Rows of Sliders (> 768px) --}}
+        <div class="top-brands-desktop-sliders d-none d-md-block">
+            {{-- Row 1: Popular Brand Coupons Slider (No <> buttons, manual drag/swipe) --}}
+            @if($featuredCouponsData && $featuredCouponsData->count() > 0)
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="slider-wrapper">
+                        <div class="top-brand-slider">
+                            @foreach ($featuredCouponsData as $index => $item)
+                                @php
+                                    $theme = $ckTheme[3];
+                                @endphp
+                                <div class="slick-slide-inner">
+                                    <a href="{{ route('coupon.details', $item->slug ?? $item->id) }}" class="getCoupon ck-style-card-link"
+                                        data-id="{{ $item->id }}" data-slug="{{ $item->slug }}">
+                                        @if(isset($item->is_background) && $item->is_background == 0 && $item->image)
+                                            <div class="ck-style-card ck-banner-only-card wow animate__animated animate__fadeInUp" data-wow-delay="{{ 0.2 + ($index * 0.1) }}s">
+                                                <img src="{{ getImage(getFilePath('coupon') . '/' . @$item->image) }}" alt="{{ __($item->title) }}" class="ck-banner-only-img" loading="lazy">
+                                                <button class="addToWishList" data-id="{{ $item->id }}" style="position:absolute; top:12px; right:12px; background:rgba(0,0,0,0.4); color:#fff; border:none; border-radius:50%; width:30px; height:30px; z-index:5;">
                                                     @if (auth()->check() && $item->wishlists->count() > 0)
-                                                        <i class="fas fa-heart"></i>
+                                                        <i class="fas fa-heart text-danger"></i>
                                                     @else
                                                         <i class="far fa-heart"></i>
                                                     @endif
                                                 </button>
-                                                <div class="ck-badge" style="background: {{ $theme['badge'] }}; color: #000;">
-                                                    @if($item->is_cashback == 1)
-                                                        {{ $item->cashback_amount }}@lang('% Cash Back')
-                                                    @else 
-                                                        @lang('New')
-                                                    @endif
+                                                <span class="flash-banner-grab-deal-btn">
+                                                    @lang('Grab Deal')
+                                                </span>
+                                            </div>
+                                        @else
+                                            <div class="ck-style-card wow animate__animated animate__fadeInUp" data-wow-delay="{{ 0.2 + ($index * 0.1) }}s" style="background: {{ $theme['bg'] }};">
+                                                <div class="ck-card-left">
+                                                    <h3 class="ck-title">{{ __($item->title) }}</h3>
+                                                    @php
+                                                        $rawDesc = strip_tags(html_entity_decode((string)$item->description));
+                                                        $cleanDesc = preg_replace('/\bhttps?:\/\/\S+/i', '', $rawDesc);
+                                                        $cleanDesc = preg_replace('/(?:\bbrief\b|\bpayment terms\b|\bterms\b|\btarget\b|\bnet \d+\b|\bcookie\b|\bgeo\b|\bpan india\b|\blp:).*/i', '', $cleanDesc);
+                                                        $cleanDesc = trim(preg_replace('/\s+/', ' ', $cleanDesc));
+                                                        if (strlen($cleanDesc) < 10) {
+                                                            $cleanDesc = @$item->store ? "Verified offers & deals on " . $item->store->name : "Exclusive limited time deal";
+                                                        }
+                                                        $cleanDesc = Str::limit($cleanDesc, 45);
+                                                    @endphp
+                                                    <p class="ck-subtitle">{{ $cleanDesc }}</p>
+                                                    <div class="ck-btn-wrap">
+                                                        <span class="ck-btn">
+                                                            @lang('Grab Deal')
+                                                        </span>
+                                                    </div>
                                                 </div>
-                                                <div class="ck-image-wrap">
-                                                    @if($item->image)
-                                                    <img src="{{ getImage(getFilePath('coupon') . '/' . @$item->image) }}" alt="@lang('Coupon Image')" loading="lazy">
-                                                    @elseif($item->store && $item->store->image)
-                                                    <img src="{{ getImage(getFilePath('store') . '/' . @$item->store->image) }}" alt="" loading="lazy">
-                                                    @endif
+                                                <div class="ck-card-right">
+                                                    <button class="addToWishList" data-id="{{ $item->id }}" style="position:absolute; top:20px; left:0; background:rgba(255,255,255,0.2); color:#fff; border:none; border-radius:50%; width:30px; height:30px; z-index:5;">
+                                                        @if (auth()->check() && $item->wishlists->count() > 0)
+                                                            <i class="fas fa-heart"></i>
+                                                        @else
+                                                            <i class="far fa-heart"></i>
+                                                        @endif
+                                                    </button>
+                                                    <div class="ck-badge" style="background: {{ $theme['badge'] }}; color: #000;">
+                                                        @if($item->is_cashback == 1)
+                                                            {{ $item->cashback_amount }}@lang('% Cash Back')
+                                                        @else 
+                                                            @lang('New')
+                                                        @endif
+                                                    </div>
+                                                    <div class="ck-image-wrap">
+                                                        @if($item->image)
+                                                        <img src="{{ getImage(getFilePath('coupon') . '/' . @$item->image) }}" alt="@lang('Coupon Image')" loading="lazy">
+                                                        @elseif($item->store && $item->store->image)
+                                                        <img src="{{ getImage(getFilePath('store') . '/' . @$item->store->image) }}" alt="" loading="lazy">
+                                                        @endif
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                    @endif
-                                </a>
-                            </div>
-                        @endforeach
+                                        @endif
+                                    </a>
+                                </div>
+                            @endforeach
+                        </div>
                     </div>
                 </div>
             </div>
+            @endif
+
+            {{-- Row 2: Exclusive Brand Coupons Slider (No <> buttons, manual drag/swipe) --}}
+            @if($exlusivesCouponsData && $exlusivesCouponsData->count() > 0)
+            <div class="row mt-3">
+                <div class="col-md-12">
+                    <div class="slider-wrapper">
+                        <div class="top-brand-slider">
+                            @foreach ($exlusivesCouponsData as $index => $item)
+                                @php
+                                    $theme = $ckTheme[0];
+                                @endphp
+                                <div class="slick-slide-inner">
+                                    <a href="{{ route('coupon.details', $item->slug ?? $item->id) }}" class="getCoupon ck-style-card-link"
+                                        data-id="{{ $item->id }}" data-slug="{{ $item->slug }}">
+                                        @if(isset($item->is_background) && $item->is_background == 0 && $item->image)
+                                            <div class="ck-style-card ck-banner-only-card wow animate__animated animate__fadeInUp" data-wow-delay="{{ 0.2 + ($index * 0.1) }}s">
+                                                <img src="{{ getImage(getFilePath('coupon') . '/' . @$item->image) }}" alt="{{ __($item->title) }}" class="ck-banner-only-img" loading="lazy">
+                                                <button class="addToWishList" data-id="{{ $item->id }}" style="position:absolute; top:12px; right:12px; background:rgba(0,0,0,0.4); color:#fff; border:none; border-radius:50%; width:30px; height:30px; z-index:5;">
+                                                    @if (auth()->check() && $item->wishlists->count() > 0)
+                                                        <i class="fas fa-heart text-danger"></i>
+                                                    @else
+                                                        <i class="far fa-heart"></i>
+                                                    @endif
+                                                </button>
+                                                <span class="flash-banner-grab-deal-btn">
+                                                    @lang('Grab Deal')
+                                                </span>
+                                            </div>
+                                        @else
+                                            <div class="ck-style-card wow animate__animated animate__fadeInUp" data-wow-delay="{{ 0.2 + ($index * 0.1) }}s" style="background: {{ $theme['bg'] }};">
+                                                <div class="ck-card-left">
+                                                    <h3 class="ck-title">{{ __($item->title) }}</h3>
+                                                    @php
+                                                        $rawDesc = strip_tags(html_entity_decode((string)$item->description));
+                                                        $cleanDesc = preg_replace('/\bhttps?:\/\/\S+/i', '', $rawDesc);
+                                                        $cleanDesc = preg_replace('/(?:\bbrief\b|\bpayment terms\b|\bterms\b|\btarget\b|\bnet \d+\b|\bcookie\b|\bgeo\b|\bpan india\b|\blp:).*/i', '', $cleanDesc);
+                                                        $cleanDesc = trim(preg_replace('/\s+/', ' ', $cleanDesc));
+                                                        if (strlen($cleanDesc) < 10) {
+                                                            $cleanDesc = @$item->store ? "Verified offers & deals on " . $item->store->name : "Exclusive limited time deal";
+                                                        }
+                                                        $cleanDesc = Str::limit($cleanDesc, 45);
+                                                    @endphp
+                                                    <p class="ck-subtitle">{{ $cleanDesc }}</p>
+                                                    <div class="ck-btn-wrap">
+                                                        <span class="ck-btn">
+                                                            @lang('Grab Deal')
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                                <div class="ck-card-right">
+                                                    <button class="addToWishList" data-id="{{ $item->id }}" style="position:absolute; top:20px; left:0; background:rgba(255,255,255,0.2); color:#fff; border:none; border-radius:50%; width:30px; height:30px; z-index:5;">
+                                                        @if (auth()->check() && $item->wishlists->count() > 0)
+                                                            <i class="fas fa-heart"></i>
+                                                        @else
+                                                            <i class="far fa-heart"></i>
+                                                        @endif
+                                                    </button>
+                                                    <div class="ck-badge" style="background: {{ $theme['badge'] }}; color: #000;">
+                                                        @if($item->is_cashback == 1)
+                                                            {{ $item->cashback_amount }}@lang('% Cash Back')
+                                                        @else 
+                                                            @lang('New')
+                                                        @endif
+                                                    </div>
+                                                    <div class="ck-image-wrap">
+                                                        @if($item->image)
+                                                        <img src="{{ getImage(getFilePath('coupon') . '/' . @$item->image) }}" alt="@lang('Coupon Image')" loading="lazy">
+                                                        @elseif($item->store && $item->store->image)
+                                                        <img src="{{ getImage(getFilePath('store') . '/' . @$item->store->image) }}" alt="" loading="lazy">
+                                                        @endif
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        @endif
+                                    </a>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @endif
         </div>
-        @endif
     </div>
 </section>
 
