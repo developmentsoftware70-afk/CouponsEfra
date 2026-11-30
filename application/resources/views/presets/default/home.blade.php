@@ -1,23 +1,15 @@
 @extends($activeTemplate.'layouts.frontend')
-
-@php
-    $sliders = (isset($slider) && $slider->isNotEmpty()) 
-        ? $slider 
-        : App\Models\Slider::where('status', '1')->latest()->get();
-@endphp
-
-@push('seo')
-    @if($sliders->isNotEmpty())
-        <link rel="preload" as="image" href="{{ getImage(getFilePath('slider') . '/' . $sliders->first()->image) }}" fetchpriority="high">
-    @endif
-@endpush
-
 @section('content')
+    @php
+        $sliders = (isset($slider) && $slider->isNotEmpty()) 
+            ? $slider 
+            : App\Models\Slider::where('status', '1')->latest()->get();
+    @endphp
     <section class="full-width-slider">
         @foreach($sliders as $item)
         <div class="slider-item">
             <a href="{{ route('slider.redirect', $item->id) }}" class="slider-banner-link" target="_blank">
-                <img src="{{ getImage(getFilePath('slider') . '/' . $item->image) }}" alt="{{ $item->title ?? 'Slider Image' }}" class="img-fluid" @if($loop->first) fetchpriority="high" @else loading="lazy" @endif>
+                <img src="{{ getImage(getFilePath('slider') . '/' . $item->image) }}" alt="{{ $item->title ?? 'Slider Image' }}" class="img-fluid">
             </a>
         </div>
         @endforeach
