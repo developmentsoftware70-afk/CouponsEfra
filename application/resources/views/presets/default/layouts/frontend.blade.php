@@ -115,72 +115,6 @@
         </div>
     </div>
 
-    <!-- Login Required Modal -->
-    <div class="modal fade" id="loginRequiredModal" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 380px;">
-            <div class="modal-content" style="border-radius: 12px; border: none; box-shadow: 0 10px 40px rgba(0,0,0,0.15);">
-                
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="position: absolute; top: 16px; right: 16px; z-index: 10; font-size: 14px; opacity: 0.5;"></button>
-                
-                <div class="modal-body" style="padding: 24px 28px;">
-                    <!-- Logo -->
-                    <div class="text-center mb-4 mt-2">
-                        <h3 style="font-weight: 800; font-size: 22px; color: #111827; margin: 0; font-family: 'Plus Jakarta Sans', sans-serif;">
-                            Coupons<span style="color: #00c283;">Efra</span>
-                        </h3>
-                    </div>
-
-                    <!-- Tabs -->
-                    <div class="d-flex mb-4" style="border-bottom: 1px solid #fecaca;">
-                        <a href="javascript:void(0)" class="flex-fill text-center pb-2" style="font-size: 14px; font-weight: 600; color: #00c283; border-bottom: 2px solid #00c283; text-decoration: none; margin-bottom: -1px;">Login</a>
-                        <a href="{{ route('user.register') }}" class="flex-fill text-center pb-2" style="font-size: 14px; font-weight: 600; color: #94a3b8; text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px;">Register</a>
-                    </div>
-
-                    <!-- Login Form -->
-                    <form method="POST" action="{{ route('user.login') }}">
-                        @csrf
-                        
-                        <div class="mb-3 text-start">
-                            <label for="reqModalUsername" style="font-size: 13px; color: #4b5563; margin-bottom: 6px; font-weight: 500;">@lang('Email Address')</label>
-                            <input type="text" id="reqModalUsername" name="username" class="form-control" placeholder="Admin" aria-label="@lang('Email Address')" style="background-color: #f0f7ff; border: 1px solid #b6d4fe; border-radius: 6px; padding: 10px 14px; font-size: 14px; color: #374151; box-shadow: none;" required>
-                        </div>
-
-                        <div class="mb-4 text-start">
-                            <div class="d-flex justify-content-between align-items-center mb-1">
-                                <label for="reqModalPassword" style="font-size: 13px; color: #4b5563; margin: 0; font-weight: 500;">@lang('Password')</label>
-                                <a href="{{ route('user.password.request') }}" style="font-size: 12px; color: #00c283; text-decoration: none; font-weight: 600;">Forgot Password?</a>
-                            </div>
-                            <input type="password" id="reqModalPassword" name="password" class="form-control" placeholder="••••••••" aria-label="@lang('Password')" style="background-color: #f0f7ff; border: 1px solid #b6d4fe; border-radius: 6px; padding: 10px 14px; font-size: 16px; color: #374151; letter-spacing: 2px; box-shadow: none;" required>
-                        </div>
-
-                        <button type="submit" class="btn w-100 modal-auth-btn" style="background-color: #00c283; color: #fff; font-weight: 600; padding: 10px; border-radius: 6px; font-size: 15px; border: 1px solid #065f46; transition: background-color 0.2s;">
-                            Sign In
-                        </button>
-                    </form>
-
-                    <div class="position-relative text-center my-4">
-                        <hr style="border-color: #e5e7eb; margin: 0;">
-                        <span style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #fff; padding: 0 12px; color: #9ca3af; font-size: 11px; font-weight: 600; letter-spacing: 0.5px;">
-                            OR CONTINUE WITH
-                        </span>
-                    </div>
-
-                    <a href="{{ route('google.redirect') }}" class="btn w-100 d-flex justify-content-center align-items-center modal-google-btn" style="border: 1px solid #111827; background: #fff; color: #374151; padding: 8px; border-radius: 6px; font-weight: 500; font-size: 14px; transition: background 0.2s;">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google" style="width: 18px; margin-right: 10px;">
-                        Google
-                    </a>
-                    
-                </div>
-                
-                <style>
-                    .modal-auth-btn:hover { background-color: #059669 !important; }
-                    .modal-google-btn:hover { background-color: #f9fafb !important; }
-                    #loginRequiredModal .form-control:focus { border-color: #00c283; box-shadow: 0 0 0 0.2rem rgba(0, 194, 131, 0.25); background-color: #fff; }
-                </style>
-            </div>
-        </div>
-    </div>
-
     <!-- Optional JavaScript -->
     <!-- jQuery first, then Popper.js, then Bootstrap JS -->
     <script src="{{asset('assets/common/js/jquery-3.7.1.min.js')}}"></script>
@@ -350,7 +284,7 @@
                     getDealInfo(dealId);
                     modal.modal('show');
                 @else
-                    $('#loginRequiredModal').modal('show');
+                    window.location.href = "{{ route('user.login') }}";
                 @endauth
             });
             // Fix: Use delegated binding for copy link button
@@ -430,12 +364,6 @@
     <script>
         (function($) {
             "use strict";
-            // For direct affiliate redirects where cashback activation requires login
-            $(document).on('click', '.slider-banner-link, .single-slide-link', function(e) {
-                e.preventDefault();
-                $('#loginRequiredModal').modal('show');
-                return false;
-            });
 
             // Cross-tab auto-detection when user logs in on another tab
             var isReloading = false;
@@ -568,89 +496,6 @@
         })(jQuery);
     </script>
     @endauth
-
-    @guest
-    {{-- Global Login Required Modal for Grab Deal / Merchant Redirects (Item #2: Modal + Page Login Support) --}}
-    <div class="modal fade" id="globalLoginModal" tabindex="-1" aria-labelledby="globalLoginModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content border-0 shadow-lg" style="border-radius: 18px; overflow: hidden;">
-                <div class="modal-header border-0 pb-1" style="background: linear-gradient(135deg, #0047ff, #002ea6); color: #fff; padding: 20px 24px;">
-                    <div>
-                        <h5 class="modal-title fw-bold text-white mb-1" id="globalLoginModalLabel">@lang('Login to Activate Cashback')</h5>
-                        <p class="mb-0" style="font-size: 12.5px; color: rgba(255,255,255,0.88);">@lang('Sign in to track your cashback & continue directly to this deal.')</p>
-                    </div>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body p-4">
-                    <form method="POST" action="{{ route('user.login') }}" id="globalLoginModalForm">
-                        @csrf
-                        <input type="hidden" name="intended_url" id="modalIntendedUrl" value="">
-                        <div class="mb-3">
-                            <label for="globalModalUsername" class="form-label fw-semibold" style="font-size: 13px;">@lang('Username or Email')</label>
-                            <input type="text" id="globalModalUsername" name="username" class="form-control" style="border-radius: 10px; padding: 10px 14px;" placeholder="@lang('Enter username or email')" aria-label="@lang('Username or Email')" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="globalModalPassword" class="form-label fw-semibold" style="font-size: 13px;">@lang('Password')</label>
-                            <input type="password" id="globalModalPassword" name="password" class="form-control" style="border-radius: 10px; padding: 10px 14px;" placeholder="@lang('Enter password')" aria-label="@lang('Password')" required>
-                        </div>
-                        <button type="submit" class="btn w-100 fw-bold text-white py-2" style="background: #0047ff; border-radius: 10px;">
-                            @lang('Login & Continue to Deal') <i class="fas fa-arrow-right ms-1"></i>
-                        </button>
-                    </form>
-
-                    @if(Route::has('google.redirect'))
-                        <div class="text-center my-3 position-relative">
-                            <hr class="my-2">
-                            <span class="bg-white px-2 text-muted" style="font-size: 12px; position: relative; top: -18px;">@lang('OR')</span>
-                        </div>
-                        <a href="{{ route('google.redirect') }}" id="modalGoogleLoginBtn" class="btn btn-outline-dark w-100 fw-semibold py-2 d-flex align-items-center justify-content-center gap-2" style="border-radius: 10px;">
-                            <i class="fab fa-google text-danger"></i> @lang('Continue with Google')
-                        </a>
-                    @endif
-
-                    <div class="text-center mt-3" style="font-size: 13px;">
-                        @lang("Don't have an account?")
-                        <a href="{{ route('user.register') }}" class="fw-bold text-primary text-decoration-none">@lang('Sign Up Free')</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        (function($) {
-            "use strict";
-            // Intercept Grab Deal / Store Redirect links for guests to show sleek Login Modal first
-            $(document).on('click', 'a[href*="/go/"], a.require-login-cta', function(e) {
-                if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-                var href = $(this).attr('href');
-                if (!href || href === '#' || href.indexOf('javascript:') === 0) return;
-
-                // Match internal redirect routes (/go/{id}, /deal/go/{id}, /slider/go/{id})
-                try {
-                    var parsed = new URL(href, window.location.origin);
-                    if (parsed.origin === window.location.origin && /^\/(go|deal\/go|slider\/go)\/\d+/.test(parsed.pathname)) {
-                        e.preventDefault();
-                        var relTarget = parsed.pathname + parsed.search;
-                        $('#modalIntendedUrl').val(relTarget);
-                        var gBtn = $('#modalGoogleLoginBtn');
-                        if (gBtn.length) {
-                            var baseG = gBtn.data('base-href') || gBtn.attr('href');
-                            gBtn.data('base-href', baseG);
-                            gBtn.attr('href', baseG + (baseG.indexOf('?') !== -1 ? '&' : '?') + 'intended=' + encodeURIComponent(relTarget));
-                        }
-                        var modalEl = document.getElementById('globalLoginModal');
-                        if (modalEl && typeof bootstrap !== 'undefined') {
-                            bootstrap.Modal.getOrCreateInstance(modalEl).show();
-                        } else {
-                            window.location.href = href;
-                        }
-                    }
-                } catch (err) {}
-            });
-        })(jQuery);
-    </script>
-    @endguest
 
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2807125110167312" crossorigin="anonymous"></script>
 </body>
