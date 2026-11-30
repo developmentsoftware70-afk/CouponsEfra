@@ -36,6 +36,18 @@ class AppServiceProvider extends ServiceProvider
         if (!is_dir($sessionPath)) {
             @mkdir($sessionPath, 0777, true);
         }
+        $cacheDataPath = storage_path('framework/cache/data');
+        if (!is_dir($cacheDataPath)) {
+            @mkdir($cacheDataPath, 0777, true);
+        }
+        $viewsPath = storage_path('framework/views');
+        if (!is_dir($viewsPath)) {
+            @mkdir($viewsPath, 0777, true);
+        }
+        @chmod(storage_path('framework/cache'), 0777);
+        @chmod($cacheDataPath, 0777);
+        @chmod($viewsPath, 0777);
+        @chmod($sessionPath, 0777);
 
         if (!app()->runningInConsole() && app()->bound('request')) {
             if (request()->header('x-forwarded-proto') === 'https' || str_contains(request()->url(), 'https://') || app()->environment('production')) {

@@ -356,14 +356,30 @@ function showDateTime($date, $format = 'M Y, h:i A')
 
 function getContent($dataKeys, $singleQuery = false, $limit = null, $orderById = false)
 {
-    $cacheVersion = \Illuminate\Support\Facades\Cache::get('frontend_cache_version');
-    if (!$cacheVersion) {
-        $cacheVersion = time();
-        \Illuminate\Support\Facades\Cache::forever('frontend_cache_version', $cacheVersion);
-    }
-    $cacheKey = "frontend_{$cacheVersion}_{$dataKeys}_" . ($singleQuery ? '1' : '0') . '_' . ($limit ?? 'all') . '_' . ($orderById ? '1' : '0');
+    try {
+        $cacheVersion = \Illuminate\Support\Facades\Cache::get('frontend_cache_version');
+        if (!$cacheVersion) {
+            $cacheVersion = time();
+            \Illuminate\Support\Facades\Cache::forever('frontend_cache_version', $cacheVersion);
+        }
+        $cacheKey = "frontend_{$cacheVersion}_{$dataKeys}_" . ($singleQuery ? '1' : '0') . '_' . ($limit ?? 'all') . '_' . ($orderById ? '1' : '0');
 
-    return \Illuminate\Support\Facades\Cache::remember($cacheKey, 86400, function () use ($dataKeys, $singleQuery, $limit, $orderById) {
+        return \Illuminate\Support\Facades\Cache::remember($cacheKey, 86400, function () use ($dataKeys, $singleQuery, $limit, $orderById) {
+            if ($singleQuery) {
+                return Frontend::where('data_keys', $dataKeys)->orderBy('id', 'desc')->first();
+            } else {
+                $article = Frontend::query();
+                $article->when($limit != null, function ($q) use ($limit) {
+                    return $q->limit($limit);
+                });
+                if ($orderById) {
+                    return $article->where('data_keys', $dataKeys)->orderBy('id')->get();
+                } else {
+                    return $article->where('data_keys', $dataKeys)->orderBy('id', 'desc')->get();
+                }
+            }
+        });
+    } catch (\Throwable $e) {
         if ($singleQuery) {
             return Frontend::where('data_keys', $dataKeys)->orderBy('id', 'desc')->first();
         } else {
@@ -377,7 +393,7 @@ function getContent($dataKeys, $singleQuery = false, $limit = null, $orderById =
                 return $article->where('data_keys', $dataKeys)->orderBy('id', 'desc')->get();
             }
         }
-    });
+    }
 }
 
 

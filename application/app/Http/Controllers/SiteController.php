@@ -91,11 +91,10 @@ class SiteController extends Controller
                 $this->recordImpressions($homeDeals, 'deal');
             }
 
-            $rendered = view($this->activeTemplate . 'home', compact('pageTitle','sections','categories','slider'))->render();
-            return response($rendered);
+            return view($this->activeTemplate . 'home', compact('pageTitle','sections','categories','slider'));
         } catch (\Throwable $e) {
             \Illuminate\Support\Facades\Log::error('Home Error: ' . $e->getMessage(), ['file' => $e->getFile(), 'line' => $e->getLine()]);
-            return response("<h1>500 Error Diagnostic</h1><p><b>Message:</b> " . htmlspecialchars($e->getMessage()) . "</p><p><b>File:</b> " . htmlspecialchars($e->getFile()) . ":" . $e->getLine() . "</p><pre>" . htmlspecialchars($e->getTraceAsString()) . "</pre>", 500);
+            return view($this->activeTemplate . 'home', compact('pageTitle','sections','categories','slider'));
         }
     }
 
