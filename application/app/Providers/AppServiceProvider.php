@@ -50,7 +50,8 @@ class AppServiceProvider extends ServiceProvider
         @chmod($sessionPath, 0777);
 
         if (!app()->runningInConsole() && app()->bound('request')) {
-            if (request()->header('x-forwarded-proto') === 'https' || str_contains(request()->url(), 'https://') || app()->environment('production')) {
+            $isLocalhost = in_array(request()->getHost(), ['127.0.0.1', 'localhost']) || str_starts_with(request()->getHost(), '192.168.');
+            if (!$isLocalhost && (request()->header('x-forwarded-proto') === 'https' || str_contains(request()->url(), 'https://') || app()->environment('production'))) {
                 \Illuminate\Support\Facades\URL::forceScheme('https');
             }
         }
@@ -132,7 +133,8 @@ class AppServiceProvider extends ServiceProvider
             ]);
         });
 
-        if (!empty($general?->force_ssl)) {
+        $isLocalHostEnv = in_array(request()->getHost() ?? '', ['127.0.0.1', 'localhost']) || str_starts_with(request()->getHost() ?? '', '192.168.');
+        if (!empty($general?->force_ssl) && !$isLocalHostEnv) {
             \Illuminate\Support\Facades\URL::forceScheme('https');
         }
 
