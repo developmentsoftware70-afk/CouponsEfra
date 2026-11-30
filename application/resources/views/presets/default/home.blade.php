@@ -9,7 +9,7 @@
         @foreach($sliders as $item)
         <div class="slider-item">
             <a href="{{ route('slider.redirect', $item->id) }}" class="slider-banner-link" target="_blank">
-                <img src="{{ getImage(getFilePath('slider') . '/' . $item->image) }}" alt="{{ $item->title ?? 'Slider Image' }}" class="img-fluid">
+                <img src="{{ getImage(getFilePath('slider') . '/' . $item->image) }}" alt="{{ $item->title ?? 'Slider Image' }}" class="img-fluid" @if($loop->first) fetchpriority="high" @else loading="lazy" @endif>
             </a>
         </div>
         @endforeach

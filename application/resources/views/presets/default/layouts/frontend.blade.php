@@ -16,24 +16,22 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
 
-    <!-- Bootstrap CSS -->
+    <!-- Bootstrap & Core Layout CSS -->
     <link href="{{ asset('assets/common/css/bootstrap.min.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/common/css/all.min.css') }}" rel="stylesheet">
-    <link rel="stylesheet" href="{{asset('assets/common/css/line-awesome.min.css')}}">
-
-    <link rel="stylesheet" href="{{asset($activeTemplateTrue.'css/animate.min.css')}}">
-    <link rel="stylesheet" href="{{asset($activeTemplateTrue.'css/odometer.css')}}">
-    <link rel="stylesheet" href="{{asset($activeTemplateTrue.'css/glightbox.min.css')}}">
-    <link rel="stylesheet" href="{{asset($activeTemplateTrue.'css/slick.css')}}">
     <link rel="stylesheet" href="{{asset($activeTemplateTrue.'css/main.css')}}">
     <link rel="stylesheet" href="{{asset($activeTemplateTrue.'css/custom.css')}}?v={{ @filemtime(base_path('../assets/presets/default/css/custom.css')) ?: '1.0' }}">
+
+    <!-- Non-critical CSS (Asynchronously loaded to eliminate render-blocking) -->
+    <link rel="stylesheet" href="{{asset('assets/common/css/line-awesome.min.css')}}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{asset($activeTemplateTrue.'css/animate.min.css')}}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{asset($activeTemplateTrue.'css/odometer.css')}}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{asset($activeTemplateTrue.'css/glightbox.min.css')}}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{asset($activeTemplateTrue.'css/slick.css')}}" media="print" onload="this.media='all'">
     @stack('style-lib')
     @stack('style')
 
     <link rel="stylesheet" href="{{ asset($activeTemplateTrue.'css/color.php') }}?color={{ $general->base_color }}&secondColor={{ $general->secondary_color }}">
-    
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2807125110167312"
-     crossorigin="anonymous"></script>
 </head>
 <body>
     <div class="sidebar-overlay"></div>
@@ -657,6 +655,7 @@
     </script>
     @endguest
 
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2807125110167312" crossorigin="anonymous"></script>
 </body>
 </html>
 
