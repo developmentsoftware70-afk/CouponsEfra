@@ -9,20 +9,6 @@ Route::get('/clear', function(){
     \Illuminate\Support\Facades\Artisan::call('optimize:clear');
 });
 
-Route::get('/debug-home', function() {
-    $report = [];
-    try {
-        $controller = new \App\Http\Controllers\SiteController();
-        $res = $controller->index();
-        $report['controller'] = 'OK: ' . get_class($res);
-    } catch (\Throwable $e) {
-        $report['error'] = $e->getMessage();
-        $report['file'] = $e->getFile() . ':' . $e->getLine();
-        $report['trace'] = array_slice(explode("\n", $e->getTraceAsString()), 0, 10);
-    }
-    return response()->json($report);
-});
-
 // User Support Ticket
 Route::controller('TicketController')->prefix('ticket')->group(function () {
     Route::get('/', 'supportTicket')->name('ticket');
