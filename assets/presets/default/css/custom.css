@@ -2208,17 +2208,11 @@ html {
    Performance & Core Web Vitals (Speed Optimizations)
    ======================================================== */
 #loading {
-    transition: opacity 0.25s ease, visibility 0.25s ease;
-}
-
-#loading[style*="display: none"] {
-    pointer-events: none !important;
     display: none !important;
+    pointer-events: none !important;
 }
 
-/* On mobile devices, don't block user with full-page overlay */
-@media (max-width: 767px) {
-    #loading {
-        display: none !important;
-    }
+/* Prevent slider layout flash before slick initialization */
+.full-width-slider:not(.slick-initialized) .slider-item:not(:first-child) {
+    display: none;
 }

@@ -14,9 +14,9 @@
           $dealLink = appendTrackingSource($item->data_values->link ?? '#');
       @endphp
 
-      <a href="{{ $dealLink }}" class="single-slide-link d-block text-decoration-none" target="_blank">
+      <a href="{{ $dealLink }}" class="single-slide-link d-block text-decoration-none" target="_blank" aria-label="{{ @$item->data_values->title ?? 'Deal offer' }}">
         <div class="single-slide position-relative text-center">
-          <img src="{{ $bgImage }}" alt="deal image" class="img-fluid w-100 slide-image" loading="lazy">
+          <img src="{{ $bgImage }}" alt="{{ @$item->data_values->title ?? 'Deal image' }}" class="img-fluid w-100 slide-image" loading="lazy">
         </div>
       </a>
     @endforeach

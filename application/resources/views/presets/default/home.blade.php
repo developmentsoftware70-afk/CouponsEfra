@@ -1,10 +1,18 @@
 @extends($activeTemplate.'layouts.frontend')
+
+@php
+    $sliders = (isset($slider) && $slider->isNotEmpty()) 
+        ? $slider 
+        : App\Models\Slider::where('status', '1')->latest()->get();
+@endphp
+
+@push('seo')
+    @if($sliders->isNotEmpty() && $sliders->first()->image)
+        <link rel="preload" as="image" href="{{ getImage(getFilePath('slider') . '/' . $sliders->first()->image) }}" fetchpriority="high">
+    @endif
+@endpush
+
 @section('content')
-    @php
-        $sliders = (isset($slider) && $slider->isNotEmpty()) 
-            ? $slider 
-            : App\Models\Slider::where('status', '1')->latest()->get();
-    @endphp
     <section class="full-width-slider">
         @foreach($sliders as $item)
         <div class="slider-item">

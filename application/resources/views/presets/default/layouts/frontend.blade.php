@@ -85,21 +85,21 @@
                                 <!-- Copy Link and Deal Button -->
                                 <div class="d-flex gap-2 mt-3">
                                     <a href="#" class="btn btn--base dealAnchor copy-link-btn w-100">@lang('Copy Link')</a>
-                                    <input type="text" class="dealLink visually-hidden" name="link">
-                                    <a href="#" class="btn btn--base dealBtn w-100" target="_blank"><span class="buttonLabel"></span></a>
+                                    <input type="text" class="dealLink visually-hidden" name="link" aria-label="Deal Link">
+                                    <a href="#" class="btn btn--base dealBtn w-100" target="_blank" aria-label="@lang('Visit Deal')"><span class="buttonLabel"></span></a>
                                 </div>
 
                                 <div class="footer-item social-wrapper mt-4">
                                     <p class="mb-3">@lang('Share this deal now.')</p>
                                     <ul class="social-list">
                                         <li class="social-list__item">
-                                            <a href="#" class="social-list__link share-link" target="_blank" data-social="facebook"><i class="fab fa-facebook-f"></i></a>
+                                            <a href="#" class="social-list__link share-link" target="_blank" data-social="facebook" aria-label="Share on Facebook"><i class="fab fa-facebook-f"></i></a>
                                         </li>
                                         <li class="social-list__item">
-                                            <a href="#" class="social-list__link share-link" target="_blank" data-social="twitter"><i class="fab fa-twitter"></i></a>
+                                            <a href="#" class="social-list__link share-link" target="_blank" data-social="twitter" aria-label="Share on Twitter"><i class="fab fa-twitter"></i></a>
                                         </li>
                                         <li class="social-list__item">
-                                            <a href="#" class="social-list__link share-link" target="_blank" data-social="linkedin"><i class="fab fa-linkedin-in"></i></a>
+                                            <a href="#" class="social-list__link share-link" target="_blank" data-social="linkedin" aria-label="Share on LinkedIn"><i class="fab fa-linkedin-in"></i></a>
                                         </li>
                                     </ul>
                                 </div>
@@ -144,16 +144,16 @@
                         @csrf
                         
                         <div class="mb-3 text-start">
-                            <label style="font-size: 13px; color: #4b5563; margin-bottom: 6px; font-weight: 500;">Email Address</label>
-                            <input type="text" name="username" class="form-control" placeholder="Admin" style="background-color: #f0f7ff; border: 1px solid #b6d4fe; border-radius: 6px; padding: 10px 14px; font-size: 14px; color: #374151; box-shadow: none;" required>
+                            <label for="reqModalUsername" style="font-size: 13px; color: #4b5563; margin-bottom: 6px; font-weight: 500;">@lang('Email Address')</label>
+                            <input type="text" id="reqModalUsername" name="username" class="form-control" placeholder="Admin" aria-label="@lang('Email Address')" style="background-color: #f0f7ff; border: 1px solid #b6d4fe; border-radius: 6px; padding: 10px 14px; font-size: 14px; color: #374151; box-shadow: none;" required>
                         </div>
 
                         <div class="mb-4 text-start">
                             <div class="d-flex justify-content-between align-items-center mb-1">
-                                <label style="font-size: 13px; color: #4b5563; margin: 0; font-weight: 500;">Password</label>
+                                <label for="reqModalPassword" style="font-size: 13px; color: #4b5563; margin: 0; font-weight: 500;">@lang('Password')</label>
                                 <a href="{{ route('user.password.request') }}" style="font-size: 12px; color: #00c283; text-decoration: none; font-weight: 600;">Forgot Password?</a>
                             </div>
-                            <input type="password" name="password" class="form-control" placeholder="••••••••" style="background-color: #f0f7ff; border: 1px solid #b6d4fe; border-radius: 6px; padding: 10px 14px; font-size: 16px; color: #374151; letter-spacing: 2px; box-shadow: none;" required>
+                            <input type="password" id="reqModalPassword" name="password" class="form-control" placeholder="••••••••" aria-label="@lang('Password')" style="background-color: #f0f7ff; border: 1px solid #b6d4fe; border-radius: 6px; padding: 10px 14px; font-size: 16px; color: #374151; letter-spacing: 2px; box-shadow: none;" required>
                         </div>
 
                         <button type="submit" class="btn w-100 modal-auth-btn" style="background-color: #00c283; color: #fff; font-weight: 600; padding: 10px; border-radius: 6px; font-size: 15px; border: 1px solid #065f46; transition: background-color 0.2s;">
@@ -194,7 +194,7 @@
 
     <script src="{{asset($activeTemplateTrue.'js/slick.min.js')}}"></script>
     <script src="{{asset($activeTemplateTrue.'js/wow.min.js')}}"></script>
-    <script src="{{asset($activeTemplateTrue.'js/main.js')}}?v={{ time() }}"></script>
+    <script src="{{asset($activeTemplateTrue.'js/main.js')}}?v={{ @filemtime(base_path('../assets/presets/default/js/main.js')) ?: '1.2' }}"></script>
 
     @stack('script-lib')
     @stack('script')
@@ -589,12 +589,12 @@
                         @csrf
                         <input type="hidden" name="intended_url" id="modalIntendedUrl" value="">
                         <div class="mb-3">
-                            <label class="form-label fw-semibold" style="font-size: 13px;">@lang('Username or Email')</label>
-                            <input type="text" name="username" class="form-control" style="border-radius: 10px; padding: 10px 14px;" placeholder="@lang('Enter username or email')" required>
+                            <label for="globalModalUsername" class="form-label fw-semibold" style="font-size: 13px;">@lang('Username or Email')</label>
+                            <input type="text" id="globalModalUsername" name="username" class="form-control" style="border-radius: 10px; padding: 10px 14px;" placeholder="@lang('Enter username or email')" aria-label="@lang('Username or Email')" required>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label fw-semibold" style="font-size: 13px;">@lang('Password')</label>
-                            <input type="password" name="password" class="form-control" style="border-radius: 10px; padding: 10px 14px;" placeholder="@lang('Enter password')" required>
+                            <label for="globalModalPassword" class="form-label fw-semibold" style="font-size: 13px;">@lang('Password')</label>
+                            <input type="password" id="globalModalPassword" name="password" class="form-control" style="border-radius: 10px; padding: 10px 14px;" placeholder="@lang('Enter password')" aria-label="@lang('Password')" required>
                         </div>
                         <button type="submit" class="btn w-100 fw-bold text-white py-2" style="background: #0047ff; border-radius: 10px;">
                             @lang('Login & Continue to Deal') <i class="fas fa-arrow-right ms-1"></i>

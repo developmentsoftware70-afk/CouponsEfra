@@ -1182,7 +1182,7 @@ $pickOfWeekCoupon = App\Models\Coupon::where('status', 1)
         <div class="row">
             <div class="header-wrapper">
                 <!-- ham menu -->
-                <i class="fas fa-bars sidebar-menu-show-hide"></i>
+                <i class="fas fa-bars sidebar-menu-show-hide" role="button" tabindex="0" aria-label="Open navigation menu"></i>
                 <div class="header-menu-wrapper align-items-center d-flex">
                     <div class="logo-wrapper">
                         <a href="{{ route('home') }}" class="logo-normal">
@@ -1199,7 +1199,7 @@ $pickOfWeekCoupon = App\Models\Coupon::where('status', 1)
                 </div>
                 @else
                 <div class="mobile-header-auth">
-                    <a href="{{ route('user.login') }}"><i class="fa fa-user"></i></a>
+                    <a href="{{ route('user.login') }}" aria-label="@lang('User Login')"><i class="fa fa-user"></i></a>
                 </div>
                 @endauth
                 <div class="menu-right-wrapper">
@@ -1209,6 +1209,7 @@ $pickOfWeekCoupon = App\Models\Coupon::where('status', 1)
                                 <button class="search-btn" type="submit" aria-label="Search"><i class="fas fa-search"></i></button>
                                 <input class="form--control" id="headerSearchInput" name="search" type="text" 
                                        placeholder="@lang('Search for any brand or product')" autocomplete="off" 
+                                       aria-label="@lang('Search for any brand or product')"
                                        value="{{ request()->search ?? '' }}"
                                        oninput="window.ckHandleHeaderSearch && window.ckHandleHeaderSearch(this.value)"
                                        onfocus="window.ckShowHeaderDropdown && window.ckShowHeaderDropdown(this.value)"
