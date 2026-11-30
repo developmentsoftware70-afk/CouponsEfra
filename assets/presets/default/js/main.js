@@ -466,9 +466,17 @@
   // ==========================================*/
   /*========================= Preloader Js Start =====================*/
 
-  $(window).on("load", function () {
-    $("#loading").fadeOut();
-  })
+  var preloaderDismissed = false;
+  function dismissPreloader() {
+    if (!preloaderDismissed) {
+      preloaderDismissed = true;
+      $("#loading").fadeOut(250);
+    }
+  }
+
+  // Fast-dismiss preloader within 350ms so user and Lighthouse get instant FCP/LCP
+  setTimeout(dismissPreloader, 350);
+  $(window).on("load", dismissPreloader);
 
   /*========================= Header Sticky Js Start ==============*/
   var headerTicking = false;

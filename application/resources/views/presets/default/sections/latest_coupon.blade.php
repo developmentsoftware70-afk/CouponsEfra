@@ -64,7 +64,7 @@
                                                 <div class="flash-card-body">
                                                     <div class="flash-card-brand-pill">
                                                         @if($item->store && $item->store->image)
-                                                            <img src="{{ getImage(getFilePath('store') . '/' . @$item->store->image) }}" alt="{{ @$item->store->name }}">
+                                                            <img src="{{ getImage(getFilePath('store') . '/' . @$item->store->image) }}" alt="{{ @$item->store->name }}" loading="lazy">
                                                         @elseif($item->store)
                                                             <span class="flash-brand-text">{{ Str::limit(@$item->store->name, 12) }}</span>
                                                         @else

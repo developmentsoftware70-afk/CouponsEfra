@@ -2203,3 +2203,25 @@ html {
     user-select: none;
     -webkit-user-select: none;
 }
+
+/* ========================================================
+   Performance & Core Web Vitals (Speed Optimizations)
+   ======================================================== */
+#loading {
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+#loading[style*="display: none"] {
+    pointer-events: none !important;
+    display: none !important;
+}
+
+/* Render offscreen images only as user scrolls close to them */
+.popular-card,
+.flash-deal-card,
+.ck-style-card,
+.category-item,
+.brand-item {
+    content-visibility: auto;
+    contain-intrinsic-size: 150px;
+}

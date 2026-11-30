@@ -94,9 +94,9 @@
                                             </div>
                                             <div class="ck-image-wrap">
                                                 @if($item->image)
-                                                <img src="{{ getImage(getFilePath('coupon') . '/' . @$item->image) }}" alt="@lang('Coupon Image')">
+                                                <img src="{{ getImage(getFilePath('coupon') . '/' . @$item->image) }}" alt="@lang('Coupon Image')" loading="lazy">
                                                 @elseif($item->store && $item->store->image)
-                                                <img src="{{ getImage(getFilePath('store') . '/' . @$item->store->image) }}" alt="">
+                                                <img src="{{ getImage(getFilePath('store') . '/' . @$item->store->image) }}" alt="" loading="lazy">
                                                 @endif
                                             </div>
                                         </div>

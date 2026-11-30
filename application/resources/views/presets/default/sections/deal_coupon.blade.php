@@ -16,7 +16,7 @@
 
       <a href="{{ $dealLink }}" class="single-slide-link d-block text-decoration-none" target="_blank">
         <div class="single-slide position-relative text-center">
-          <img src="{{ $bgImage }}" alt="deal image" class="img-fluid w-100 slide-image">
+          <img src="{{ $bgImage }}" alt="deal image" class="img-fluid w-100 slide-image" loading="lazy">
         </div>
       </a>
     @endforeach
