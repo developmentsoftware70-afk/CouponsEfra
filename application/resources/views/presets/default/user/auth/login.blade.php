@@ -15,7 +15,14 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 60px 20px;
+    padding: 72px 20px 60px;
+}
+
+@media (max-width: 576px) {
+    .corp-auth-section {
+        min-height: auto;
+        padding: 48px 16px 44px;
+    }
 }
 </style>
 

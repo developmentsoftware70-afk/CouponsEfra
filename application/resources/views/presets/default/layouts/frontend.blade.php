@@ -520,11 +520,11 @@
     @if(!request()->routeIs('user.login', 'user.register'))
     {{-- Global Login Modal on Same Page (Matches Official Login Page UI) --}}
     <style>
-        #globalLoginModal { z-index: 10055 !important; }
-        body.modal-open .modal-backdrop.show { z-index: 10050 !important; }
+        #globalLoginModal { z-index: 10000010 !important; }
+        body.modal-open .modal-backdrop.show { z-index: 10000005 !important; }
     </style>
     <div class="modal fade" id="globalLoginModal" tabindex="-1" aria-labelledby="globalLoginModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" style="max-width: 460px;">
+        <div class="modal-dialog modal-dialog-centered my-4 px-2" style="max-width: 460px;">
             <div class="modal-content border-0 bg-transparent shadow-none">
                 @include($activeTemplate.'components.auth_login_card', ['isModal' => true, 'idPrefix' => 'modal_'])
             </div>

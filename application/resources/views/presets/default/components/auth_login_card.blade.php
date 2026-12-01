@@ -26,8 +26,13 @@
 
 @media (max-width: 480px) {
     .corp-auth-card {
-        padding: 32px 24px;
+        padding: 28px 20px;
         border-radius: 16px;
+    }
+    .corp-options-row,
+    .corp-checkbox-wrap,
+    .corp-forgot-link {
+        font-size: 12.5px;
     }
 }
 
@@ -205,6 +210,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
     margin-top: 4px;
     margin-bottom: 22px;
     font-size: 13.5px;
@@ -367,7 +374,7 @@
                 <label for="{{ $idPrefix }}your-password" class="corp-form-label mb-0">@lang('Password')</label>
             </div>
             <div class="corp-input-wrap">
-                <i class="far fa-lock field-icon"></i>
+                <i class="fas fa-lock field-icon"></i>
                 <input type="password"
                        class="corp-input"
                        id="{{ $idPrefix }}your-password"
