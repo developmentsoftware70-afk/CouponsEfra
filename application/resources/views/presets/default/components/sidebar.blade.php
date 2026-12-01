@@ -185,13 +185,15 @@
     @php
         $cats = $sidebarCategories ?? $categories ?? [];
         $catPrefix = $categoryPrefix ?? 'categories_';
+        $catTitle = $categoryTitle ?? __('Categories');
+        $catEmptyText = $categoryEmptyText ?? __('No categories found');
         $stors = $sidebarStores ?? $stores ?? [];
         $storPrefix = $storePrefix ?? 'stores_';
     @endphp
 
     @if(!empty($cats) && count($cats) > 0)
     <div class="categories" id="sidebarCategoriesWrap">
-        <h6 class="title">@lang('Categories')</h6>
+        <h6 class="title">{{ $catTitle }}</h6>
         <div class="category-list" id="sidebarCategoryList">
             @php
                 $categoryCount = count($cats);
@@ -204,7 +206,7 @@
                     </div>
                 </div>
             @endforeach
-            <div class="ck-sidebar-no-match no-cat-match">@lang('No categories found')</div>
+            <div class="ck-sidebar-no-match no-cat-match">{{ $catEmptyText }}</div>
         </div>
     </div>
     @endif

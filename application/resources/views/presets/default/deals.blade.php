@@ -223,7 +223,12 @@
         <div class="row gy-4 justify-content-center">
             {{-- Laptop / Desktop: Sidebar is visible on left --}}
             <div class="col-lg-3 d-none d-lg-block">
-                @include($activeTemplate.'components.sidebar', ['sidebarCategories' => $dealCategories ?? [], 'categoryPrefix' => 'deal_categories_'])
+                @include($activeTemplate.'components.sidebar', [
+                    'sidebarCategories' => $dealCategories ?? [],
+                    'categoryPrefix' => 'deal_categories_',
+                    'categoryTitle' => __('Brands'),
+                    'categoryEmptyText' => __('No brands found'),
+                ])
             </div>
 
             {{-- Deals Cards: 3 per row on Desktop next to sidebar, full width on Mobile --}}
