@@ -157,7 +157,8 @@
                     getDealInfo(dealId);
                     modal.modal('show');
                 @else
-                    $('#loginRequiredModal').modal('show');
+                    const guestDealId = $(this).data('id');
+                    window.location.href = guestDealId ? ('{{ url("deal/go") }}/' + guestDealId) : '{{ route("user.login") }}';
                 @endauth
             });
             // Fix: Use delegated binding for copy link button
