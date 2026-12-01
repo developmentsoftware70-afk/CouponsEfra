@@ -65,6 +65,12 @@ class LoginController extends Controller
         $request->session()->regenerateToken();
 
         if(!verifyCaptcha()){
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'message' => 'Invalid captcha provided',
+                    'csrf_token' => csrf_token(),
+                ], 422);
+            }
             $notify[] = ['error','Invalid captcha provided'];
             return back()->withNotify($notify);
         }
@@ -87,6 +93,12 @@ class LoginController extends Controller
         // user surpasses their maximum number of attempts they will get locked out.
         $this->incrementLoginAttempts($request);
 
+        if ($request->expectsJson()) {
+            return response()->json([
+                'message' => trans('auth.failed'),
+                'csrf_token' => csrf_token(),
+            ], 422);
+        }
 
         return $this->sendFailedLoginResponse($request);
     }
@@ -157,11 +169,18 @@ class LoginController extends Controller
             session()->forget('url.intended');
         }
 
-        if ($intendedUrl && $intendedUrl !== route('home') && $intendedUrl !== url('/') && $intendedUrl !== url()->to('/')) {
-            return redirect()->to($intendedUrl);
+        $hasValidIntended = $intendedUrl && $intendedUrl !== route('home') && $intendedUrl !== url('/') && $intendedUrl !== url()->to('/');
+        $targetRedirect = $hasValidIntended ? $intendedUrl : route('user.home');
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'redirect_url' => $targetRedirect,
+                'has_intended' => (bool) $hasValidIntended,
+            ]);
         }
 
-        return to_route('user.home');
+        return redirect()->to($targetRedirect);
     }
 
 

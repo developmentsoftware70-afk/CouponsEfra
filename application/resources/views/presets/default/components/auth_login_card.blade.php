@@ -321,7 +321,7 @@
 
     <!-- Google One-Click Login -->
     @if(Route::has('google.redirect'))
-        <a href="{{ route('google.redirect') }}" id="{{ $googleBtnId }}" class="corp-google-btn">
+        <a href="{{ route('google.redirect') }}" id="{{ $googleBtnId }}" class="corp-google-btn" @if($isModal) target="_blank" rel="noopener" @endif>
             <svg width="20" height="20" viewBox="0 0 24 24">
                 <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/>
                 <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.36 24 12 24z"/>
@@ -342,6 +342,7 @@
         @csrf
         @if($isModal)
             <input type="hidden" name="intended_url" id="modalIntendedUrl" value="">
+            <div id="modalLoginError" class="alert alert-danger py-2 px-3 mb-3 d-none text-start" style="font-size: 13px; border-radius: 10px;"></div>
         @endif
 
         <!-- Username or Email -->
@@ -394,7 +395,7 @@
         </div>
 
         <!-- Submit Button -->
-        <button type="submit" class="corp-submit-btn">
+        <button type="submit" class="corp-submit-btn" @if($isModal) id="modalLoginSubmitBtn" @endif>
             <span>@lang('Login')</span>
             <i class="fas fa-arrow-right"></i>
         </button>

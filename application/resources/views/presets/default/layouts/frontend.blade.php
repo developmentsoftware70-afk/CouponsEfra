@@ -372,19 +372,12 @@
     <script>
         (function($) {
             "use strict";
-            // For direct affiliate redirects where cashback activation requires login
-            $(document).on('click', '.slider-banner-link, .single-slide-link', function(e) {
+            // For external ad banners where cashback activation requires login
+            $(document).on('click', '.single-slide-link', function(e) {
                 e.preventDefault();
                 var href = $(this).attr('href') || '';
-                var intended = '';
-                try {
-                    var parsed = new URL(href, window.location.origin);
-                    if (parsed.origin === window.location.origin && /^\/(go|deal\/go|slider\/go)\/\d+/.test(parsed.pathname)) {
-                        intended = parsed.pathname + parsed.search;
-                    }
-                } catch (err) {}
                 if (typeof window.openGuestLoginModal === 'function') {
-                    window.openGuestLoginModal(intended);
+                    window.openGuestLoginModal('', href && href !== '#' ? href : '');
                 } else {
                     window.location.href = '{{ route("user.login") }}';
                 }
@@ -542,9 +535,12 @@
         (function($) {
             "use strict";
 
-            window.openGuestLoginModal = function(relTarget) {
+            window.openGuestLoginModal = function(relTarget, externalUrl) {
                 var targetPath = relTarget || '';
+                var extUrl = externalUrl || '';
                 $('#modalIntendedUrl').val(targetPath);
+                $('#globalLoginModal').data('external-url', extUrl);
+                $('#modalLoginError').addClass('d-none').text('');
 
                 var gBtn = $('#modalGoogleLoginBtn');
                 if (gBtn.length) {
@@ -565,6 +561,95 @@
                 window.location.href = '{{ route("user.login") }}';
                 return false;
             };
+
+            // Handle modal login via AJAX: keep current tab logged in on website & open brand redirect in a new tab
+            $(document).on('submit', '#globalLoginModalForm', function(e) {
+                e.preventDefault();
+                var form = this;
+                var submitBtn = $('#modalLoginSubmitBtn');
+                var errorBox = $('#modalLoginError');
+                var intendedTarget = ($('#modalIntendedUrl').val() || '').trim();
+                var externalTarget = ($('#globalLoginModal').data('external-url') || '').trim();
+                var shouldOpenNewTab = !!(intendedTarget || externalTarget);
+
+                errorBox.addClass('d-none').text('');
+                var origBtnHtml = submitBtn.html();
+                submitBtn.prop('disabled', true).html('<span>@lang("Logging in...")</span>');
+
+                // Open target tab synchronously on user submit gesture so browsers never block it
+                var dealTab = null;
+                if (shouldOpenNewTab) {
+                    dealTab = window.open('about:blank', '_blank');
+                    if (dealTab && dealTab.document) {
+                        try {
+                            dealTab.document.write('<!doctype html><html><head><title>Activating Cashback...</title></head><body style="font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;color:#334155;background:#f8fafc;"><p style="font-size:16px;font-weight:600;">Verifying login &amp; opening offer...</p></body></html>');
+                        } catch (err) {}
+                    }
+                }
+
+                fetch(form.action, {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    body: new FormData(form),
+                    credentials: 'same-origin'
+                })
+                .then(function(res) {
+                    return res.json().catch(function() { return {}; }).then(function(data) {
+                        return { ok: res.ok, status: res.status, data: data };
+                    });
+                })
+                .then(function(result) {
+                    if (result.ok && result.data && result.data.success) {
+                        var finalTabUrl = result.data.has_intended ? result.data.redirect_url : externalTarget;
+                        if (finalTabUrl) {
+                            if (dealTab && !dealTab.closed) {
+                                dealTab.location.href = finalTabUrl;
+                            } else {
+                                window.open(finalTabUrl, '_blank');
+                            }
+                        } else if (dealTab && !dealTab.closed) {
+                            dealTab.close();
+                        }
+
+                        var modalEl = document.getElementById('globalLoginModal');
+                        if (modalEl && typeof bootstrap !== 'undefined') {
+                            bootstrap.Modal.getOrCreateInstance(modalEl).hide();
+                        }
+                        setTimeout(function() {
+                            window.location.reload();
+                        }, 150);
+                        return;
+                    }
+
+                    if (dealTab && !dealTab.closed) {
+                        dealTab.close();
+                    }
+                    if (result.data && result.data.csrf_token) {
+                        var tokenInput = form.querySelector('input[name="_token"]');
+                        if (tokenInput) tokenInput.value = result.data.csrf_token;
+                    }
+
+                    var msg = (result.data && result.data.message) ? result.data.message : '@lang("Invalid credentials. Please try again.")';
+                    if (result.data && result.data.errors) {
+                        var firstKey = Object.keys(result.data.errors)[0];
+                        if (firstKey && result.data.errors[firstKey] && result.data.errors[firstKey][0]) {
+                            msg = result.data.errors[firstKey][0];
+                        }
+                    }
+                    errorBox.removeClass('d-none').text(msg);
+                    submitBtn.prop('disabled', false).html(origBtnHtml);
+                })
+                .catch(function() {
+                    if (dealTab && !dealTab.closed) {
+                        dealTab.close();
+                    }
+                    errorBox.removeClass('d-none').text('@lang("Connection error. Please try again.")');
+                    submitBtn.prop('disabled', false).html(origBtnHtml);
+                });
+            });
 
             // Intercept Grab Deal / Store Redirect links for guests to open Login Modal on same page
             $(document).on('click', 'a[href*="/go/"], a.require-login-cta', function(e) {
