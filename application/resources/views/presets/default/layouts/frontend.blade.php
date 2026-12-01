@@ -287,7 +287,12 @@
                     modal.modal('show');
                 @else
                     const guestDealId = $(this).data('id');
-                    window.location.href = guestDealId ? ('{{ url("deal/go") }}/' + guestDealId) : '{{ route("user.login") }}';
+                    const intendedTarget = guestDealId ? ('/deal/go/' + guestDealId) : '';
+                    if (typeof window.openGuestLoginModal === 'function') {
+                        window.openGuestLoginModal(intendedTarget);
+                    } else {
+                        window.location.href = '{{ route("user.login") }}';
+                    }
                 @endauth
             });
             // Fix: Use delegated binding for copy link button
@@ -368,9 +373,21 @@
         (function($) {
             "use strict";
             // For direct affiliate redirects where cashback activation requires login
-            $(document).on('click', '.single-slide-link', function(e) {
+            $(document).on('click', '.slider-banner-link, .single-slide-link', function(e) {
                 e.preventDefault();
-                window.location.href = '{{ route("user.login") }}';
+                var href = $(this).attr('href') || '';
+                var intended = '';
+                try {
+                    var parsed = new URL(href, window.location.origin);
+                    if (parsed.origin === window.location.origin && /^\/(go|deal\/go|slider\/go)\/\d+/.test(parsed.pathname)) {
+                        intended = parsed.pathname + parsed.search;
+                    }
+                } catch (err) {}
+                if (typeof window.openGuestLoginModal === 'function') {
+                    window.openGuestLoginModal(intended);
+                } else {
+                    window.location.href = '{{ route("user.login") }}';
+                }
                 return false;
             });
 
@@ -505,6 +522,68 @@
         })(jQuery);
     </script>
     @endauth
+
+    @guest
+    @if(!request()->routeIs('user.login', 'user.register'))
+    {{-- Global Login Modal on Same Page (Matches Official Login Page UI) --}}
+    <style>
+        #globalLoginModal { z-index: 10055 !important; }
+        body.modal-open .modal-backdrop.show { z-index: 10050 !important; }
+    </style>
+    <div class="modal fade" id="globalLoginModal" tabindex="-1" aria-labelledby="globalLoginModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" style="max-width: 460px;">
+            <div class="modal-content border-0 bg-transparent shadow-none">
+                @include($activeTemplate.'components.auth_login_card', ['isModal' => true, 'idPrefix' => 'modal_'])
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function($) {
+            "use strict";
+
+            window.openGuestLoginModal = function(relTarget) {
+                var targetPath = relTarget || '';
+                $('#modalIntendedUrl').val(targetPath);
+
+                var gBtn = $('#modalGoogleLoginBtn');
+                if (gBtn.length) {
+                    var baseG = gBtn.data('base-href') || gBtn.attr('href');
+                    gBtn.data('base-href', baseG);
+                    if (targetPath) {
+                        gBtn.attr('href', baseG + (baseG.indexOf('?') !== -1 ? '&' : '?') + 'intended=' + encodeURIComponent(targetPath));
+                    } else {
+                        gBtn.attr('href', baseG);
+                    }
+                }
+
+                var modalEl = document.getElementById('globalLoginModal');
+                if (modalEl && typeof bootstrap !== 'undefined') {
+                    bootstrap.Modal.getOrCreateInstance(modalEl).show();
+                    return true;
+                }
+                window.location.href = '{{ route("user.login") }}';
+                return false;
+            };
+
+            // Intercept Grab Deal / Store Redirect links for guests to open Login Modal on same page
+            $(document).on('click', 'a[href*="/go/"], a.require-login-cta', function(e) {
+                if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+                var href = $(this).attr('href');
+                if (!href || href === '#' || href.indexOf('javascript:') === 0) return;
+
+                try {
+                    var parsed = new URL(href, window.location.origin);
+                    if (parsed.origin === window.location.origin && /^\/(go|deal\/go|slider\/go)\/\d+/.test(parsed.pathname)) {
+                        e.preventDefault();
+                        window.openGuestLoginModal(parsed.pathname + parsed.search);
+                    }
+                } catch (err) {}
+            });
+        })(jQuery);
+    </script>
+    @endif
+    @endguest
 
 </body>
 </html>

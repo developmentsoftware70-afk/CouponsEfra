@@ -158,7 +158,12 @@
                     modal.modal('show');
                 @else
                     const guestDealId = $(this).data('id');
-                    window.location.href = guestDealId ? ('{{ url("deal/go") }}/' + guestDealId) : '{{ route("user.login") }}';
+                    const intendedTarget = guestDealId ? ('/deal/go/' + guestDealId) : '';
+                    if (typeof window.openGuestLoginModal === 'function') {
+                        window.openGuestLoginModal(intendedTarget);
+                    } else {
+                        window.location.href = '{{ route("user.login") }}';
+                    }
                 @endauth
             });
             // Fix: Use delegated binding for copy link button
