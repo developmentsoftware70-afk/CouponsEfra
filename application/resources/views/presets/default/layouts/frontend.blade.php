@@ -16,11 +16,16 @@
     <!-- Bootstrap CSS -->
     <link href="{{ asset('assets/common/css/bootstrap.min.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/common/css/all.min.css') }}" rel="stylesheet">
-    <link rel="stylesheet" href="{{asset('assets/common/css/line-awesome.min.css')}}">
-
-    <link rel="stylesheet" href="{{asset($activeTemplateTrue.'css/animate.min.css')}}">
-    <link rel="stylesheet" href="{{asset($activeTemplateTrue.'css/odometer.css')}}">
-    <link rel="stylesheet" href="{{asset($activeTemplateTrue.'css/glightbox.min.css')}}">
+    <link rel="stylesheet" href="{{asset('assets/common/css/line-awesome.min.css')}}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{asset($activeTemplateTrue.'css/animate.min.css')}}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{asset($activeTemplateTrue.'css/odometer.css')}}" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="{{asset($activeTemplateTrue.'css/glightbox.min.css')}}" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="{{asset('assets/common/css/line-awesome.min.css')}}">
+        <link rel="stylesheet" href="{{asset($activeTemplateTrue.'css/animate.min.css')}}">
+        <link rel="stylesheet" href="{{asset($activeTemplateTrue.'css/odometer.css')}}">
+        <link rel="stylesheet" href="{{asset($activeTemplateTrue.'css/glightbox.min.css')}}">
+    </noscript>
     <link rel="stylesheet" href="{{asset($activeTemplateTrue.'css/slick.css')}}">
     <link rel="stylesheet" href="{{asset($activeTemplateTrue.'css/main.css')}}">
     <link rel="stylesheet" href="{{asset($activeTemplateTrue.'css/custom.css')}}?v={{ @filemtime(base_path('../assets/presets/default/css/custom.css')) ?: '1.0' }}">
@@ -28,13 +33,10 @@
     @stack('style')
 
     <link rel="stylesheet" href="{{ asset($activeTemplateTrue.'css/color.php') }}?color={{ $general->base_color }}&secondColor={{ $general->secondary_color }}">
-    
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2807125110167312"
-     crossorigin="anonymous"></script>
 </head>
 <body>
     <div class="sidebar-overlay"></div>
-    <div id="loading">
+    <div id="loading" style="display: none !important;">
         <div id="loading-center">
             <div id="loading-center-absolute">
                 <span class="loader"></span>
@@ -127,7 +129,7 @@
 
     <script src="{{asset($activeTemplateTrue.'js/slick.min.js')}}"></script>
     <script src="{{asset($activeTemplateTrue.'js/wow.min.js')}}"></script>
-    <script src="{{asset($activeTemplateTrue.'js/main.js')}}?v={{ time() }}"></script>
+    <script src="{{asset($activeTemplateTrue.'js/main.js')}}?v={{ @filemtime(base_path('../assets/presets/default/js/main.js')) ?: '1.0' }}"></script>
 
     @stack('script-lib')
     @stack('script')
@@ -670,6 +672,7 @@
     @endif
     @endguest
 
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2807125110167312" crossorigin="anonymous"></script>
 </body>
 </html>
 

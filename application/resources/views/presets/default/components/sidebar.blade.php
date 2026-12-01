@@ -48,7 +48,7 @@
 
     /* Categories/Stores Sections */
     .categories {
-        margin-bottom: 25px !important;
+        margin-bottom: 18px !important;
         border: none !important;
         padding: 0 !important;
     }
@@ -56,11 +56,11 @@
         font-size: 14px !important;
         font-weight: 600 !important;
         color: #0f172a !important;
-        margin-bottom: 15px !important;
+        margin-bottom: 12px !important;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding-bottom: 12px !important;
+        padding-bottom: 10px !important;
         border-bottom: 1px solid #e2e8f0 !important;
         text-transform: none !important;
         letter-spacing: normal !important;
@@ -79,14 +79,17 @@
         margin: 0 !important;
     }
 
-    /* Scrollable List container */
+    /* Scrollable List container (Shows 5 items cleanly, rest scroll) */
     .category-list {
-        max-height: 240px;
+        max-height: 150px;
         overflow-y: auto;
-        padding-right: 15px;
+        padding: 2px 12px 2px 0;
         display: flex;
         flex-direction: column;
-        gap: 15px;
+        gap: 10px;
+    }
+    .category-list .form--check {
+        margin-bottom: 0 !important;
     }
     /* Custom Scrollbar to match screenshot */
     .category-list::-webkit-scrollbar {
@@ -264,67 +267,121 @@
 </div>
 
 <script>
+    window.ckCategoryStoreMap = @json($categoryStoreMap ?? []);
+
     (function () {
-        function filterSidebarCategoriesAndStores() {
-            var searchInput = document.getElementById('searchValue');
-            if (!searchInput) return;
-            var q = (searchInput.value || '').trim().toLowerCase();
+        window.ckGetCategoryStoreSet = function (categoryIds) {
+            var map = window.ckCategoryStoreMap || {};
+            if (!categoryIds || !categoryIds.length || !Object.keys(map).length) {
+                return null;
+            }
+            var allowed = new Set();
+            categoryIds.forEach(function (catId) {
+                var list = map[catId] || map[String(catId)] || [];
+                list.forEach(function (sid) {
+                    allowed.add(String(sid));
+                });
+            });
+            return allowed;
+        };
 
-            // 1. Filter Categories in this sidebar
-            var catItems = document.querySelectorAll('#sidebarCategoryList .check-item');
-            var catVisible = 0;
-            catItems.forEach(function (item) {
+        function filterListItems(listSelector, itemSelector, emptySelector, q, allowedSet, searchBonusSet) {
+            var items = document.querySelectorAll(listSelector + ' ' + itemSelector);
+            var visibleCount = 0;
+
+            items.forEach(function (item) {
+                var input = item.querySelector('input');
                 var label = item.querySelector('label');
                 var text = label ? label.textContent.toLowerCase() : '';
-                if (!q || text.indexOf(q) !== -1) {
+                var itemVal = input ? String(input.value || '') : '';
+
+                var allowedByCategory = !allowedSet || allowedSet.has(itemVal);
+                if (!allowedByCategory && input && input.checked) {
+                    input.checked = false;
+                }
+
+                var matchesSearch = !q || text.indexOf(q) !== -1 || (searchBonusSet && searchBonusSet.has(itemVal));
+                if (allowedByCategory && matchesSearch) {
                     item.classList.remove('ck-sidebar-hidden');
-                    catVisible++;
+                    visibleCount++;
                 } else {
                     item.classList.add('ck-sidebar-hidden');
                 }
             });
 
-            var noCat = document.querySelector('#sidebarCategoryList .no-cat-match');
-            if (noCat) {
-                noCat.style.display = (catItems.length > 0 && q && catVisible === 0) ? 'block' : 'none';
+            var emptyEl = document.querySelector(listSelector + ' ' + emptySelector);
+            if (emptyEl) {
+                emptyEl.style.display = (items.length > 0 && visibleCount === 0 && (q || allowedSet)) ? 'block' : 'none';
             }
 
-            // 2. Filter Stores in this sidebar
-            var storeItems = document.querySelectorAll('#sidebarStoreList .check-item-stores');
-            var storeVisible = 0;
-            storeItems.forEach(function (item) {
-                var label = item.querySelector('label');
-                var text = label ? label.textContent.toLowerCase() : '';
-                if (!q || text.indexOf(q) !== -1) {
-                    item.classList.remove('ck-sidebar-hidden');
-                    storeVisible++;
-                } else {
-                    item.classList.add('ck-sidebar-hidden');
-                }
-            });
-
-            var noStore = document.querySelector('#sidebarStoreList .no-store-match');
-            if (noStore) {
-                noStore.style.display = (storeItems.length > 0 && q && storeVisible === 0) ? 'block' : 'none';
-            }
+            return visibleCount;
         }
 
-        // Live input & keyup handling
+        window.ckSyncSidebarFilters = function () {
+            var searchInput = document.getElementById('searchValue');
+            var q = searchInput ? (searchInput.value || '').trim().toLowerCase() : '';
+
+            var selectedCategories = [];
+            document.querySelectorAll('#sidebarCategoryList .filter-by-category:checked').forEach(function (cb) {
+                if (cb.value) selectedCategories.push(String(cb.value));
+            });
+
+            var matchedCatIds = [];
+            if (q) {
+                document.querySelectorAll('#sidebarCategoryList .check-item').forEach(function (item) {
+                    var input = item.querySelector('input');
+                    var label = item.querySelector('label');
+                    var text = label ? label.textContent.toLowerCase() : '';
+                    if (input && input.value && text.indexOf(q) !== -1) {
+                        matchedCatIds.push(String(input.value));
+                    }
+                });
+            }
+
+            var allowedStores = window.ckGetCategoryStoreSet(selectedCategories);
+            var searchMatchedCatStores = q ? window.ckGetCategoryStoreSet(matchedCatIds) : null;
+            var catVisible = filterListItems('#sidebarCategoryList', '.check-item', '.no-cat-match', q, null, null);
+            var storeVisible = filterListItems('#sidebarStoreList', '.check-item-stores', '.no-store-match', q, allowedStores, searchMatchedCatStores);
+
+            var catWrap = document.getElementById('sidebarCategoriesWrap');
+            var storeWrap = document.getElementById('sidebarStoresWrap');
+
+            if (catWrap && storeWrap) {
+                if (q && catVisible === 0 && storeVisible > 0) {
+                    catWrap.style.display = 'none';
+                    storeWrap.style.display = '';
+                } else if (q && storeVisible === 0 && catVisible > 0) {
+                    storeWrap.style.display = 'none';
+                    catWrap.style.display = '';
+                } else {
+                    catWrap.style.display = '';
+                    storeWrap.style.display = '';
+                }
+            }
+
+            return { allowedStores: allowedStores, catVisible: catVisible, storeVisible: storeVisible };
+        };
+
         document.addEventListener('input', function (e) {
             if (e.target && e.target.id === 'searchValue') {
-                filterSidebarCategoriesAndStores();
+                window.ckSyncSidebarFilters();
             }
         });
         document.addEventListener('keyup', function (e) {
             if (e.target && e.target.id === 'searchValue') {
-                filterSidebarCategoriesAndStores();
+                window.ckSyncSidebarFilters();
+            }
+        });
+        document.addEventListener('change', function (e) {
+            if (e.target && e.target.classList && e.target.classList.contains('filter-by-category')) {
+                window.ckSyncSidebarFilters();
             }
         });
 
         if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', filterSidebarCategoriesAndStores);
+            document.addEventListener('DOMContentLoaded', window.ckSyncSidebarFilters);
         } else {
-            filterSidebarCategoriesAndStores();
+            window.ckSyncSidebarFilters();
         }
     })();
 </script>

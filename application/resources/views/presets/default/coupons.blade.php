@@ -278,6 +278,7 @@
                         'categoryPrefix' => 'categories_',
                         'sidebarStores' => $stores ?? [],
                         'storePrefix' => 'stores_',
+                        'categoryStoreMap' => $categoryStoreMap ?? [],
                         'showAds' => true
                     ])
                 </div>

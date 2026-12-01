@@ -7,7 +7,6 @@
 <style>
     /* Card Styles */
     .vertical-coupon-card {
-    .vertical-coupon-card {
         position: relative;
         border-radius: 12px;
         overflow: hidden;
@@ -87,16 +86,22 @@
         color: #0053c8;
     }
 
-    /* Filter Drawer & Overlay */
+    /* Filter Drawer & Overlay (Mobile Only) */
+    @media (min-width: 992px) {
+        .cashback-filter-overlay,
+        .cashback-filter-drawer {
+            display: none !important;
+        }
+    }
     .cashback-filter-overlay {
         position: fixed;
-        top: 120px;
+        top: 0;
         left: 0;
         width: 100vw;
-        height: calc(100vh - 120px);
+        height: 100vh;
         background: rgba(15, 23, 42, 0.55);
         backdrop-filter: blur(3px);
-        z-index: 9998;
+        z-index: 10000005;
         opacity: 0;
         visibility: hidden;
         transition: opacity 0.3s ease, visibility 0.3s ease;
@@ -107,13 +112,13 @@
     }
     .cashback-filter-drawer {
         position: fixed;
-        top: 120px;
+        top: 0;
         right: -380px;
         width: 360px;
         max-width: 90vw;
-        height: calc(100vh - 120px);
+        height: 100vh;
         background: #ffffff;
-        z-index: 9999;
+        z-index: 10000010;
         box-shadow: -8px 0 30px rgba(0, 0, 0, 0.15);
         display: flex;
         flex-direction: column;
@@ -167,13 +172,13 @@
         justify-content: space-between;
     }
     .filter-checkbox-list {
-        max-height: 220px;
+        max-height: 162px;
         overflow-y: auto;
         padding-right: 8px;
         display: flex;
         flex-direction: column;
-        gap: 8px;
-        margin-bottom: 20px;
+        gap: 6px;
+        margin-bottom: 16px;
     }
     .filter-checkbox-list::-webkit-scrollbar {
         width: 5px;
@@ -223,7 +228,13 @@
         <div class="row gy-4 justify-content-center">
             {{-- Laptop / Desktop: Sidebar is visible on left --}}
             <div class="col-lg-3 d-none d-lg-block">
-                @include($activeTemplate.'components.sidebar', ['sidebarCategories' => $categories ?? [], 'categoryPrefix' => 'categories_', 'sidebarStores' => $stores ?? [], 'storePrefix' => 'stores_'])
+                @include($activeTemplate.'components.sidebar', [
+                    'sidebarCategories' => $categories ?? [],
+                    'categoryPrefix' => 'categories_',
+                    'sidebarStores' => $stores ?? [],
+                    'storePrefix' => 'stores_',
+                    'categoryStoreMap' => $categoryStoreMap ?? []
+                ])
             </div>
 
             {{-- Cashback Cards: 3 per row on Desktop next to sidebar, full width on Mobile --}}
@@ -270,10 +281,10 @@
 </section>
 
 {{-- MODERN CASHBACK FILTER DRAWER (Used on Phone) --}}
-<div class="cashback-filter-overlay" id="cashbackFilterOverlay"></div>
-<div class="cashback-filter-drawer" id="cashbackFilterDrawer">
+<div class="cashback-filter-overlay d-lg-none" id="cashbackFilterOverlay"></div>
+<div class="cashback-filter-drawer d-lg-none" id="cashbackFilterDrawer">
     <div class="filter-drawer-header">
-        <h5><i class="las la-sliders-h text-primary me-1"></i> @lang('Filter Deals')</h5>
+        <h5><i class="las la-sliders-h text-primary me-1"></i> @lang('Filter Cashback')</h5>
         <div class="d-flex align-items-center gap-3">
             <button type="button" class="btn btn-sm btn-link text-decoration-none text-muted p-0" id="resetCashbackFiltersBtn" style="font-size: 13px; font-weight: 600;">
                 @lang('Reset')
@@ -292,35 +303,37 @@
         </div>
 
         @if(!empty($categories) && count($categories) > 0)
-        <div class="mb-4">
+        <div class="mb-3" id="drawerCategoriesWrap">
             <label class="filter-group-title">
                 <span><i class="las la-folder me-1 text-primary"></i> @lang('Categories')</span>
-                <span class="text-muted fw-normal" style="font-size: 11px;">({{ count($categories) }})</span>
+                <span class="text-muted fw-normal" id="drawerCategoryCount" style="font-size: 11px;">({{ count($categories) }})</span>
             </label>
-            <div class="filter-checkbox-list">
+            <div class="filter-checkbox-list" id="drawerCategoryList">
                 @foreach ($categories as $item)
-                    <div class="filter-checkbox-item">
+                    <div class="filter-checkbox-item drawer-cat-item">
                         <input class="filter-by-category" name="categories_{{ $loop->iteration }}" type="checkbox" value="{{ $item->id }}" id="cb_cat_{{ $item->id }}">
                         <label for="cb_cat_{{ $item->id }}">{{ $item->name }}</label>
                     </div>
                 @endforeach
+                <div class="text-muted small py-1 d-none" id="drawerNoCatMatch">@lang('No categories found')</div>
             </div>
         </div>
         @endif
 
         @if(!empty($stores) && count($stores) > 0)
-        <div class="mb-3">
+        <div class="mb-3" id="drawerStoresWrap">
             <label class="filter-group-title">
                 <span><i class="las la-store me-1 text-primary"></i> @lang('Stores & Brands')</span>
-                <span class="text-muted fw-normal" style="font-size: 11px;">({{ count($stores) }})</span>
+                <span class="text-muted fw-normal" id="drawerStoreCount" style="font-size: 11px;">({{ count($stores) }})</span>
             </label>
-            <div class="filter-checkbox-list">
+            <div class="filter-checkbox-list" id="drawerStoreList">
                 @foreach ($stores as $item)
-                    <div class="filter-checkbox-item">
+                    <div class="filter-checkbox-item drawer-store-item">
                         <input class="filter-by-stores" name="stores_{{ $loop->iteration }}" type="checkbox" value="{{ $item->id }}" id="cb_store_{{ $item->id }}">
                         <label for="cb_store_{{ $item->id }}">{{ $item->name }}</label>
                     </div>
                 @endforeach
+                <div class="text-muted small py-1 d-none" id="drawerNoStoreMatch">@lang('No stores found')</div>
             </div>
         </div>
         @endif
@@ -341,11 +354,9 @@
 
         // Filter Drawer Open & Close
         function openDrawer() {
-            var headerEl = document.getElementById('header') || document.querySelector('.header');
-            var h = headerEl ? headerEl.offsetHeight : 120;
             $('#cashbackFilterDrawer, #cashbackFilterOverlay')
-                .css('top', h + 'px')
-                .css('height', 'calc(100vh - ' + h + 'px)')
+                .css('top', '0')
+                .css('height', '100vh')
                 .addClass('active');
             $('body').addClass('drawer-open');
         }
@@ -364,10 +375,76 @@
             closeDrawer();
         });
 
+        function getSelectedCategories() {
+            var categories = [];
+            $('.filter-by-category:checked').each(function() {
+                var val = parseInt($(this).val());
+                if (!isNaN(val) && !categories.includes(val)) {
+                    categories.push(val);
+                }
+            });
+            return categories;
+        }
+
+        function syncDrawerLists(allowedStoreSet) {
+            var q = ($('#cashbackSearchValue').val() || '').trim().toLowerCase();
+            var catVisible = 0;
+            var matchedCatIds = [];
+            $('#drawerCategoryList .drawer-cat-item').each(function() {
+                var input = $(this).find('input');
+                var text = $(this).find('label').text().toLowerCase();
+                var show = !q || text.indexOf(q) !== -1;
+                $(this).toggleClass('d-none', !show);
+                if (show) {
+                    catVisible++;
+                    if (q && input.val()) matchedCatIds.push(String(input.val()));
+                }
+            });
+
+            var searchMatchedCatStores = (q && typeof window.ckGetCategoryStoreSet === 'function')
+                ? window.ckGetCategoryStoreSet(matchedCatIds)
+                : null;
+
+            var storeVisible = 0;
+            $('#drawerStoreList .drawer-store-item').each(function() {
+                var input = $(this).find('input');
+                var storeId = String(input.val() || '');
+                var text = $(this).find('label').text().toLowerCase();
+                var allowedByCat = !allowedStoreSet || allowedStoreSet.has(storeId);
+                if (!allowedByCat && input.prop('checked')) {
+                    input.prop('checked', false);
+                }
+                var matchesSearch = !q || text.indexOf(q) !== -1 || (searchMatchedCatStores && searchMatchedCatStores.has(storeId));
+                var show = allowedByCat && matchesSearch;
+                $(this).toggleClass('d-none', !show);
+                if (show) storeVisible++;
+            });
+
+            $('#drawerCategoryCount').text('(' + catVisible + ')');
+            $('#drawerStoreCount').text('(' + storeVisible + ')');
+
+            if (q && catVisible === 0 && storeVisible > 0) {
+                $('#drawerCategoriesWrap').addClass('d-none');
+                $('#drawerStoresWrap').removeClass('d-none');
+            } else if (q && storeVisible === 0 && catVisible > 0) {
+                $('#drawerStoresWrap').addClass('d-none');
+                $('#drawerCategoriesWrap').removeClass('d-none');
+            } else {
+                $('#drawerCategoriesWrap, #drawerStoresWrap').removeClass('d-none');
+            }
+
+            $('#drawerNoCatMatch').toggleClass('d-none', !(catVisible === 0 && q));
+            $('#drawerNoStoreMatch').toggleClass('d-none', !(storeVisible === 0 && (q || allowedStoreSet)));
+        }
+
         function updateBadge() {
-            var catCount = $('.filter-by-category:checked').length;
-            var storeCount = $('.filter-by-stores:checked').length;
-            var totalCount = catCount + storeCount;
+            var catCount = getSelectedCategories().length;
+            var storeSeen = [];
+            $('.filter-by-stores:checked').each(function() {
+                var val = String($(this).val());
+                if (!storeSeen.includes(val)) storeSeen.push(val);
+            });
+            var totalCount = catCount + storeSeen.length;
 
             if (totalCount > 0) {
                 $('#activeCashbackFilterBadge').text(totalCount).removeClass('d-none');
@@ -419,20 +496,18 @@
         });
 
         function runFilter() {
-            var categories = [];
-            var stores = [];
-            var searchValue = $('#cashbackSearchValue').val() || $('#searchValue').val() || '';
+            var sidebarSync = (typeof window.ckSyncSidebarFilters === 'function')
+                ? window.ckSyncSidebarFilters()
+                : { allowedStores: null };
+            syncDrawerLists(sidebarSync.allowedStores);
 
-            $('.filter-by-category:checked').each(function() {
-                var val = parseInt($(this).val());
-                if (!categories.includes(val)) {
-                    categories.push(val);
-                }
-            });
+            var categories = getSelectedCategories();
+            var stores = [];
+            var searchValue = ($('#cashbackSearchValue').val() || $('#searchValue').val() || '').trim();
 
             $('.filter-by-stores:checked').each(function() {
                 var val = parseInt($(this).val());
-                if (!stores.includes(val)) {
+                if (!isNaN(val) && !stores.includes(val)) {
                     stores.push(val);
                 }
             });
@@ -469,6 +544,18 @@
 
         var searchTimeout = null;
         $("#cashbackSearchValue, #searchValue").on('input', function () {
+            var val = $(this).val();
+            if (this.id === 'searchValue') {
+                $('#cashbackSearchValue').val(val);
+            } else {
+                $('#searchValue').val(val);
+            }
+            if (typeof window.ckSyncSidebarFilters === 'function') {
+                var s = window.ckSyncSidebarFilters();
+                syncDrawerLists(s.allowedStores);
+            } else {
+                syncDrawerLists(null);
+            }
             clearTimeout(searchTimeout);
             searchTimeout = setTimeout(function() {
                 runFilter();
@@ -476,6 +563,8 @@
         });
 
         $(document).on('change', '.filter-by-category, .filter-by-stores', function(){
+            var cls = $(this).hasClass('filter-by-category') ? '.filter-by-category' : '.filter-by-stores';
+            $(cls + '[value="' + $(this).val() + '"]').prop('checked', $(this).prop('checked'));
             runFilter();
         });
 
@@ -483,7 +572,6 @@
             e.preventDefault();
             $('.filter-by-category, .filter-by-stores').prop('checked', false);
             $('#cashbackSearchValue, #searchValue').val('');
-            updateBadge();
             runFilter();
         });
 

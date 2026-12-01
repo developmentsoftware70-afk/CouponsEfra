@@ -1114,68 +1114,95 @@
 $pages = App\Models\Page::where('tempname', $activeTemplate)->get();
 $user = auth()->user();
 
-// Trending Stores for Left List (Flipkart, Amazon, Myntra / top stores)
-$trendingStores = App\Models\Store::where('status', 1)
-    ->orderByRaw("CASE WHEN name LIKE '%Flipkart%' THEN 1 WHEN name LIKE '%Nilkamal%' THEN 2 WHEN name LIKE '%Bacca%' THEN 3 ELSE 4 END")
-    ->take(3)
-    ->get();
+$headerCache = \Illuminate\Support\Facades\Cache::remember('header_search_dropdown_data_v1', 1800, function () {
+    $allStores = App\Models\Store::where('status', 1)
+        ->with(['coupons' => function($q) {
+            $q->where('status', 1)->select('id', 'store_id', 'title');
+        }])
+        ->get();
 
-// Trending Products / Coupons for Left List
-$trendingCoupons = App\Models\Coupon::with('store')
-    ->where('status', 1)
-    ->latest()
-    ->take(4)
-    ->get();
+    // Trending Stores for Left List (Flipkart, Nilkamal, Bacca / top stores)
+    $trendingStores = $allStores->sortBy(function($s) {
+        if (stripos($s->name, 'Flipkart') !== false) return 1;
+        if (stripos($s->name, 'Nilkamal') !== false) return 2;
+        if (stripos($s->name, 'Bacca') !== false) return 3;
+        return 4;
+    })->take(3)->values();
 
-// All Stores & Coupons for instant 0ms client-side search matching
-$allStoresSearchData = App\Models\Store::where('status', 1)->get()->map(function($s) {
-    $c = $s->coupons()->where('status', 1)->first();
-    return [
-        'id' => $s->id,
-        'name' => $s->name,
-        'title' => $s->name,
-        'image' => getImage(getFilePath('store') . '/' . $s->image),
-        'url' => route('store.coupons', $s->id, false),
-        'tag' => 'in Stores',
-        'subtitle' => $c ? $c->title : 'Visit Store & Earn Cashback'
-    ];
+    // Trending Products / Coupons for Left List
+    $trendingCoupons = App\Models\Coupon::with('store')
+        ->where('status', 1)
+        ->latest()
+        ->take(4)
+        ->get();
+
+    // All Stores & Coupons for instant 0ms client-side search matching (zero N+1)
+    $allStoresSearchData = $allStores->map(function($s) {
+        $c = $s->coupons->first();
+        return [
+            'id' => $s->id,
+            'name' => $s->name,
+            'title' => $s->name,
+            'image' => getImage(getFilePath('store') . '/' . $s->image),
+            'url' => route('store.coupons', $s->id, false),
+            'tag' => 'in Stores',
+            'subtitle' => $c ? $c->title : 'Visit Store & Earn Cashback'
+        ];
+    })->values();
+
+    $allCouponsSearchData = App\Models\Coupon::with('store')->where('status', 1)->latest()->take(40)->get()->map(function($c) {
+        return [
+            'id' => $c->id,
+            'name' => @$c->store->name ?: $c->title,
+            'title' => $c->title,
+            'image' => @$c->store->image ? getImage(getFilePath('store') . '/' . $c->store->image) : '',
+            'url' => route('coupon.details', $c->slug ?? $c->id, false),
+            'tag' => 'in Products',
+            'subtitle' => $c->title
+        ];
+    })->values();
+
+    // Hero Store, Pick of the Day & Pick of the Week (derived in-memory without extra SQL queries)
+    $heroStore = $allStores->first(function($s) {
+        return stripos($s->name, 'Flipkart') !== false;
+    }) ?? $allStores->first();
+    $heroCoupon = $heroStore ? $heroStore->coupons->first() : null;
+
+    $pickOfDayStore = $allStores->first(function($s) use ($heroStore) {
+        return !$heroStore || $s->id !== $heroStore->id;
+    });
+    $pickOfDayCoupon = $pickOfDayStore ? $pickOfDayStore->coupons->first() : null;
+
+    $excludeIds = array_filter([@$heroStore->id, @$pickOfDayStore->id]);
+    $pickOfWeekStore = $allStores->first(function($s) use ($excludeIds) {
+        return !in_array($s->id, $excludeIds, true);
+    });
+    $pickOfWeekCoupon = $pickOfWeekStore ? $pickOfWeekStore->coupons->first() : null;
+
+    return compact(
+        'trendingStores',
+        'trendingCoupons',
+        'allStoresSearchData',
+        'allCouponsSearchData',
+        'heroStore',
+        'heroCoupon',
+        'pickOfDayStore',
+        'pickOfDayCoupon',
+        'pickOfWeekStore',
+        'pickOfWeekCoupon'
+    );
 });
 
-$allCouponsSearchData = App\Models\Coupon::with('store')->where('status', 1)->latest()->take(40)->get()->map(function($c) {
-    return [
-        'id' => $c->id,
-        'name' => @$c->store->name ?: $c->title,
-        'title' => $c->title,
-        'image' => @$c->store->image ? getImage(getFilePath('store') . '/' . $c->store->image) : '',
-        'url' => route('coupon.details', $c->slug ?? $c->id, false),
-        'tag' => 'in Products',
-        'subtitle' => $c->title
-    ];
-});
-
-// Hero Store (Right Column Top Card)
-$heroStore = App\Models\Store::where('status', 1)
-    ->where('name', 'LIKE', '%Flipkart%')
-    ->first() ?? App\Models\Store::where('status', 1)->first();
-$heroCoupon = App\Models\Coupon::where('status', 1)
-    ->where('store_id', @$heroStore->id)
-    ->first();
-
-// Pick of the Day (Right Column Bottom Left)
-$pickOfDayStore = App\Models\Store::where('status', 1)
-    ->where('id', '!=', @$heroStore->id)
-    ->first();
-$pickOfDayCoupon = App\Models\Coupon::where('status', 1)
-    ->where('store_id', @$pickOfDayStore->id)
-    ->first();
-
-// Pick of the Week (Right Column Bottom Right)
-$pickOfWeekStore = App\Models\Store::where('status', 1)
-    ->whereNotIn('id', array_filter([@$heroStore->id, @$pickOfDayStore->id]))
-    ->first();
-$pickOfWeekCoupon = App\Models\Coupon::where('status', 1)
-    ->where('store_id', @$pickOfWeekStore->id)
-    ->first();
+$trendingStores = $headerCache['trendingStores'];
+$trendingCoupons = $headerCache['trendingCoupons'];
+$allStoresSearchData = $headerCache['allStoresSearchData'];
+$allCouponsSearchData = $headerCache['allCouponsSearchData'];
+$heroStore = $headerCache['heroStore'];
+$heroCoupon = $headerCache['heroCoupon'];
+$pickOfDayStore = $headerCache['pickOfDayStore'];
+$pickOfDayCoupon = $headerCache['pickOfDayCoupon'];
+$pickOfWeekStore = $headerCache['pickOfWeekStore'];
+$pickOfWeekCoupon = $headerCache['pickOfWeekCoupon'];
 @endphp
 <div class="header" id="header">
     <div class="container-fluid container-custom position-relative">
@@ -1231,7 +1258,7 @@ $pickOfWeekCoupon = App\Models\Coupon::where('status', 1)
                                         <div class="ck-trending-list" id="ckItemsList">
                                             @foreach($trendingStores as $tStore)
                                             @php
-                                                $tCoupon = $tStore->coupons()->where('status', 1)->first();
+                                                $tCoupon = $tStore->coupons->first();
                                                 $tSubtitle = $tCoupon ? $tCoupon->title : 'Visit Store & Earn Cashback';
                                                 $tImg = getImage(getFilePath('store').'/'.$tStore->image);
                                             @endphp
@@ -1466,7 +1493,9 @@ $pickOfWeekCoupon = App\Models\Coupon::where('status', 1)
 
         <!-- Top Categories from Database (CashKaro replica) -->
         @php
-            $drawerCats = App\Models\Category::where('status', 1)->take(8)->get();
+            $drawerCats = \Illuminate\Support\Facades\Cache::remember('header_drawer_cats_8', 1800, function () {
+                return App\Models\Category::where('status', 1)->take(8)->get();
+            });
         @endphp
         @if($drawerCats && $drawerCats->count() > 0)
             <div class="ck-drawer-divider"></div>

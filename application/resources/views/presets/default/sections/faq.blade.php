@@ -38,7 +38,7 @@
             <div class="col-lg-6">
                 <div class="faq-image-wrapper wow animate__animated animate__fadeInUp">
                    <div class="thumb">
-                        <img src="{{ getImage(getFilePath('faq') . '/' . $faq->data_values->faq_image) }}" alt="@lang('faq-image')">
+                        <img src="{{ getImage(getFilePath('faq') . '/' . $faq->data_values->faq_image) }}" alt="@lang('faq-image')" loading="lazy" decoding="async">
                    </div>
                 </div>
             </div>

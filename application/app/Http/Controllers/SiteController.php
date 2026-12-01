@@ -755,6 +755,29 @@ class SiteController extends Controller
         })->latest()->get();
         return view($this->activeTemplate . 'exclusive_coupons',compact('pageTitle', 'exclusiveCoupons', 'categories', 'stores'));
     }
+    /**
+     * Build category_id => [store_id, ...] map for dynamic sidebar store filtering.
+     */
+    private function buildCategoryStoreMap(bool $cashbackOnly = false): array
+    {
+        $query = Coupon::where('status', 1)
+            ->whereNotNull('category_id')
+            ->whereNotNull('store_id');
+
+        if ($cashbackOnly) {
+            $query->where('is_cashback', 1);
+        }
+
+        $map = [];
+        foreach ($query->select('category_id', 'store_id')->distinct()->get() as $pair) {
+            $catId = (int) $pair->category_id;
+            $storeId = (int) $pair->store_id;
+            $map[$catId][] = $storeId;
+        }
+
+        return $map;
+    }
+
     // coupons
     public function coupons() {
         $pageTitle = "Coupons";
@@ -766,6 +789,7 @@ class SiteController extends Controller
         $stores = Store::where('status', 1)->whereHas('coupons', function($q) {
             $q->where('status', 1);
         })->latest()->get();
+        $categoryStoreMap = $this->buildCategoryStoreMap(false);
         $general = gs();
         $baseCouponUrl = route('coupon');
         $canonicalCouponUrl = $coupons->currentPage() > 1 ? $baseCouponUrl . '?page=' . $coupons->currentPage() : $baseCouponUrl;
@@ -784,7 +808,7 @@ class SiteController extends Controller
             ],
         ];
 
-        return  view($this->activeTemplate . 'coupons',compact('pageTitle', 'coupons', 'categories', 'stores', 'seoContents'));
+        return  view($this->activeTemplate . 'coupons',compact('pageTitle', 'coupons', 'categories', 'stores', 'categoryStoreMap', 'seoContents'));
     }
     // categories
     public function categories() {
@@ -866,8 +890,9 @@ class SiteController extends Controller
         $stores = Store::where('status', 1)->whereHas('coupons', function($q) {
             $q->where('status', 1)->where('is_cashback', 1);
         })->latest()->get();
+        $categoryStoreMap = $this->buildCategoryStoreMap(true);
       
-        return view($this->activeTemplate . 'cashback_coupons',compact('pageTitle', 'cashbackCoupons', 'categories', 'stores'));
+        return view($this->activeTemplate . 'cashback_coupons',compact('pageTitle', 'cashbackCoupons', 'categories', 'stores', 'categoryStoreMap'));
     }
     //affiliate
     public function affiliate()

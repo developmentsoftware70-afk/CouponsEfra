@@ -466,8 +466,9 @@
   // ==========================================*/
   /*========================= Preloader Js Start =====================*/
 
+  $("#loading").hide();
   $(window).on("load", function () {
-    $("#loading").fadeOut();
+    $("#loading").hide();
   })
 
   /*========================= Header Sticky Js Start ==============*/

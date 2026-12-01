@@ -177,7 +177,9 @@
 
         <!-- Top Categories from Database (CashKaro replica) -->
         @php
-            $drawerCats = App\Models\Category::where('status', 1)->take(8)->get();
+            $drawerCats = \Illuminate\Support\Facades\Cache::remember('header_drawer_cats_8', 1800, function () {
+                return App\Models\Category::where('status', 1)->take(8)->get();
+            });
         @endphp
         @if($drawerCats && $drawerCats->count() > 0)
             <div class="ck-drawer-divider"></div>

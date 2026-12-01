@@ -98,7 +98,7 @@
             @foreach( $testimonialElements as $item)
                 <div class="col-lg-4">
                     <div class="adv-testimonial-card">
-                        <img class="adv-user-avatar" src="{{ getImage(getFilePath('testimonial') . '/' . $item->data_values->testimonial_img) }}" alt="@lang('testimonial-image')">
+                        <img class="adv-user-avatar" src="{{ getImage(getFilePath('testimonial') . '/' . $item->data_values->testimonial_img) }}" alt="@lang('testimonial-image')" loading="lazy" decoding="async">
                         
                         <p class="adv-review-text">
                             @if (strlen(__($item->data_values->description)) > 110)

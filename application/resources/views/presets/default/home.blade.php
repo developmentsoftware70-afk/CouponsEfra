@@ -1,15 +1,22 @@
 @extends($activeTemplate.'layouts.frontend')
+@php
+    $sliders = (isset($slider) && $slider->isNotEmpty()) 
+        ? $slider 
+        : App\Models\Slider::where('status', '1')->latest()->get();
+@endphp
+
+@push('seo')
+    @if($sliders->isNotEmpty() && $sliders->first()->image)
+        <link rel="preload" as="image" href="{{ getImage(getFilePath('slider') . '/' . $sliders->first()->image) }}" fetchpriority="high">
+    @endif
+@endpush
+
 @section('content')
-    @php
-        $sliders = (isset($slider) && $slider->isNotEmpty()) 
-            ? $slider 
-            : App\Models\Slider::where('status', '1')->latest()->get();
-    @endphp
     <section class="full-width-slider">
         @foreach($sliders as $item)
         <div class="slider-item">
             <a href="{{ route('slider.redirect', $item->id) }}" class="slider-banner-link" target="_blank">
-                <img src="{{ getImage(getFilePath('slider') . '/' . $item->image) }}" alt="{{ $item->title ?? 'Slider Image' }}" class="img-fluid">
+                <img src="{{ getImage(getFilePath('slider') . '/' . $item->image) }}" alt="{{ $item->title ?? 'Slider Image' }}" class="img-fluid" @if($loop->first) fetchpriority="high" decoding="sync" @else loading="lazy" decoding="async" @endif>
             </a>
         </div>
         @endforeach
@@ -45,7 +52,9 @@
         // Append any active custom sections created by admin
         if (class_exists('App\Models\CustomSection')) {
             try {
-                $activeCustomSections = App\Models\CustomSection::where('status', 1)->pluck('key')->all();
+                $activeCustomSections = \Illuminate\Support\Facades\Cache::remember('home_active_custom_sections', 1800, function () {
+                    return App\Models\CustomSection::where('status', 1)->pluck('key')->all();
+                });
                 foreach ($activeCustomSections as $cKey) {
                     if (!in_array($cKey, $orderedSections)) {
                         // Place custom section right above testimonials

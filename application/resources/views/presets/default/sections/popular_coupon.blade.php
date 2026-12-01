@@ -1,12 +1,14 @@
 @php
     $popularCoupon = getContent('popular_coupon.content', true);
-    $popularCouponsData = App\Models\Coupon::with(['category', 'store', 'wishlists'])
-        ->where('status', 1)
-        ->where('is_popular', 1)
-        ->whereNotNull('id')
-        ->latest()
-        ->limit(16)
-        ->get();
+    $popularCouponsData = \Illuminate\Support\Facades\Cache::remember('home_popular_coupons_16', 1800, function() {
+        return App\Models\Coupon::with(['category', 'store', 'wishlists'])
+            ->where('status', 1)
+            ->where('is_popular', 1)
+            ->whereNotNull('id')
+            ->latest()
+            ->limit(16)
+            ->get();
+    });
 @endphp
 
 <section class="exclusive-section py-20 bg-light">
@@ -94,9 +96,9 @@
                                             </div>
                                             <div class="ck-image-wrap">
                                                 @if($item->image)
-                                                <img src="{{ getImage(getFilePath('coupon') . '/' . @$item->image) }}" alt="@lang('Coupon Image')">
+                                                <img src="{{ getImage(getFilePath('coupon') . '/' . @$item->image) }}" alt="@lang('Coupon Image')" loading="lazy" decoding="async">
                                                 @elseif($item->store && $item->store->image)
-                                                <img src="{{ getImage(getFilePath('store') . '/' . @$item->store->image) }}" alt="">
+                                                <img src="{{ getImage(getFilePath('store') . '/' . @$item->store->image) }}" alt="" loading="lazy" decoding="async">
                                                 @endif
                                             </div>
                                         </div>

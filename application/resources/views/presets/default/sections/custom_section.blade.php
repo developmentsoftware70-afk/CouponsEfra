@@ -74,7 +74,7 @@
                     @endphp
                     <div class="col-md-6 col-12">
                         <a href="{{ $itemLink }}" class="d-block overflow-hidden rounded-3 border shadow-sm" target="_blank">
-                            <img src="{{ $itemImg }}" alt="{{ $itemTitle }}" class="img-fluid w-100" style="object-fit: cover;">
+                            <img src="{{ $itemImg }}" alt="{{ $itemTitle }}" class="img-fluid w-100" style="object-fit: cover;" loading="lazy" decoding="async">
                         </a>
                     </div>
                 @empty
@@ -99,7 +99,7 @@
                             $itemImg = getImage('assets/images/frontend/' . $secKey . '/' . @$item->data_values->item_image, '800x400');
                         @endphp
                         <div class="col-md-5 text-center">
-                            <img src="{{ $itemImg }}" alt="{{ $itemTitle }}" class="img-fluid rounded-2" style="max-height: 220px; object-fit: contain;">
+                            <img src="{{ $itemImg }}" alt="{{ $itemTitle }}" class="img-fluid rounded-2" style="max-height: 220px; object-fit: contain;" loading="lazy" decoding="async">
                         </div>
                         <div class="col-md-7">
                             @if($itemTag)

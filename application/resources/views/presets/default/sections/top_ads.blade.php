@@ -16,7 +16,7 @@
 
       <a href="{{ $topAdLink }}" class="single-slide-link d-block text-decoration-none" target="_blank" rel="noopener noreferrer">
         <div class="single-slide position-relative text-center">
-          <img src="{{ $bgImage }}" alt="Top Ad" class="img-fluid w-100 slide-image">
+          <img src="{{ $bgImage }}" alt="Top Ad" class="img-fluid w-100 slide-image" loading="lazy" decoding="async">
         </div>
       </a>
     @endforeach
