@@ -122,7 +122,7 @@
    ======================================================== */
 .flash-deals-section {
     position: relative;
-    background: #f1f5f9 url('{{ asset("assets/presets/default/images/bg/cloud-sky-bg.jpg") }}') center center / cover no-repeat;
+    background: #f1f5f9 url('{{ asset("assets/images/_webp/bg/cloud-sky-bg.webp") }}') center center / cover no-repeat;
     padding: 35px 0 40px;
     overflow: hidden;
     border-top: 1px solid #e2e8f0;

@@ -527,7 +527,7 @@
     progressPath.style.strokeDashoffset = pathLength;
     progressPath.getBoundingClientRect();
     progressPath.style.transition = progressPath.style.WebkitTransition = 'stroke-dashoffset 10ms linear';
-    
+
     var docHeight = document.documentElement.scrollHeight - window.innerHeight;
     window.addEventListener('resize', function () {
       docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -541,7 +541,7 @@
           if (docHeight <= 0) docHeight = document.documentElement.scrollHeight - window.innerHeight;
           var progress = pathLength - (scroll * pathLength / (docHeight || 1));
           progressPath.style.strokeDashoffset = progress;
-          
+
           if (scroll > 150) {
             scrollTopbtn.classList.add('show');
           } else {
@@ -554,7 +554,7 @@
     };
     updateProgress();
     window.addEventListener('scroll', updateProgress, { passive: true });
-    
+
     jQuery(scrollTopbtn).on('click', function (event) {
       event.preventDefault();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -631,69 +631,87 @@
 
 
 
-    // Enable smooth mouse drag-to-scroll on all horizontal scrollable tables
-    $(document).ready(function () {
-        $('.table-responsive').each(function () {
-            var slider = this;
-            var isDown = false;
-            var startX;
-            var scrollLeft;
+// Enable smooth mouse drag-to-scroll on all horizontal scrollable tables
+$(document).ready(function () {
+  $('.table-responsive').each(function () {
+    var slider = this;
+    var isDown = false;
+    var startX;
+    var scrollLeft;
 
-            $(slider).on('mousedown', function (e) {
-                if ($(e.target).closest('a, button, input, select, textarea').length) return;
-                isDown = true;
-                slider.style.cursor = 'grab';
-                slider.style.userSelect = 'none';
-                startX = e.pageX - slider.offsetLeft;
-                scrollLeft = slider.scrollLeft;
-            });
-
-            $(slider).on('mouseleave mouseup', function () {
-                isDown = false;
-                slider.style.cursor = '';
-                slider.style.userSelect = '';
-            });
-
-            $(slider).on('mousemove', function (e) {
-                if (!isDown) return;
-                e.preventDefault();
-                var x = e.pageX - slider.offsetLeft;
-                var walk = (x - startX) * 1.5;
-                slider.scrollLeft = scrollLeft - walk;
-            });
-        });
-
-        // Smart Slider Gesture Handling:
-        // - Top / Bottom (vertical scroll): Untouched! Page scrolls naturally up and down.
-        // - Left / Right (horizontal scroll or trackpad swipe): Slides left / right.
-        var isThrottled = false;
-        $('.store-slider, .popular-slider, .deal-slider, .section-slider').on('wheel', function (e) {
-            var raw = e.originalEvent;
-            if (!raw) return;
-
-            var absX = Math.abs(raw.deltaX || 0);
-            var absY = Math.abs(raw.deltaY || 0);
-
-            // Only capture if user is intentionally scrolling horizontally (trackpad swipe or Shift + wheel)
-            var isExplicitHorizontal = raw.shiftKey || (absX > absY && absX > 20);
-
-            if (isExplicitHorizontal) {
-                e.preventDefault();
-
-                if (isThrottled) return;
-                isThrottled = true;
-
-                var delta = raw.shiftKey ? raw.deltaY : raw.deltaX;
-                if (delta > 0) {
-                    $(this).slick('slickNext');
-                } else if (delta < 0) {
-                    $(this).slick('slickPrev');
-                }
-
-                setTimeout(function () {
-                    isThrottled = false;
-                }, 300);
-            }
-            // Vertical scroll (absY >= absX) is completely free to scroll the page top or bottom!
-        });
+    $(slider).on('mousedown', function (e) {
+      if ($(e.target).closest('a, button, input, select, textarea').length) return;
+      isDown = true;
+      slider.style.cursor = 'grab';
+      slider.style.userSelect = 'none';
+      startX = e.pageX - slider.offsetLeft;
+      scrollLeft = slider.scrollLeft;
     });
+
+    $(slider).on('mouseleave mouseup', function () {
+      isDown = false;
+      slider.style.cursor = '';
+      slider.style.userSelect = '';
+    });
+
+    $(slider).on('mousemove', function (e) {
+      if (!isDown) return;
+      e.preventDefault();
+      var x = e.pageX - slider.offsetLeft;
+      var walk = (x - startX) * 1.5;
+      slider.scrollLeft = scrollLeft - walk;
+    });
+  });
+
+  // Smart Slider Gesture Handling:
+  // - Top / Bottom (vertical scroll): Untouched! Page scrolls naturally up and down.
+  // - Left / Right (horizontal scroll or trackpad swipe): Slides left / right.
+  var isThrottled = false;
+  $('.store-slider, .popular-slider, .deal-slider, .section-slider').on('wheel', function (e) {
+    var raw = e.originalEvent;
+    if (!raw) return;
+
+    var absX = Math.abs(raw.deltaX || 0);
+    var absY = Math.abs(raw.deltaY || 0);
+
+    // Only capture if user is intentionally scrolling horizontally (trackpad swipe or Shift + wheel)
+    var isExplicitHorizontal = raw.shiftKey || (absX > absY && absX > 20);
+
+    if (isExplicitHorizontal) {
+      e.preventDefault();
+
+      if (isThrottled) return;
+      isThrottled = true;
+
+      var delta = raw.shiftKey ? raw.deltaY : raw.deltaX;
+      if (delta > 0) {
+        $(this).slick('slickNext');
+      } else if (delta < 0) {
+        $(this).slick('slickPrev');
+      }
+
+      setTimeout(function () {
+        isThrottled = false;
+      }, 300);
+    }
+    // Vertical scroll (absY >= absX) is completely free to scroll the page top or bottom!
+  });
+
+  // Pause offscreen autoplay sliders to eliminate background mobile CPU/GPU repaints
+  if (typeof IntersectionObserver !== 'undefined') {
+    var sliderObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var $s = $(entry.target);
+        if (!$s.hasClass('slick-initialized')) return;
+        if (!$s.slick('slickGetOption', 'autoplay')) return;
+        $s.slick(entry.isIntersecting ? 'slickPlay' : 'slickPause');
+      });
+    }, { rootMargin: '150px 0px' });
+
+    $('.slick-initialized').each(function () {
+      if ($(this).slick('slickGetOption', 'autoplay')) {
+        sliderObserver.observe(this);
+      }
+    });
+  }
+});

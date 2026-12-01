@@ -1,5 +1,6 @@
 <?php
 header("Content-Type:text/css");
+header("Cache-Control: public, max-age=604800");
 
 function checkhexcolor($color){
     return preg_match('/^#[a-f0-9]{6}$/i', $color);

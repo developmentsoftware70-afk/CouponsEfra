@@ -124,11 +124,11 @@
     <script src="{{asset('assets/common/js/jquery-3.7.1.min.js')}}"></script>
     <script src="{{asset('assets/common/js/bootstrap.bundle.min.js')}}"></script>
 
-    <script src="{{asset($activeTemplateTrue.'js/odometer.min.js')}}"></script>
-    <script src="{{asset($activeTemplateTrue.'js/jquery.appear.min.js')}}"></script>
+    <script src="{{asset($activeTemplateTrue.'js/odometer.min.js')}}" defer></script>
+    <script src="{{asset($activeTemplateTrue.'js/jquery.appear.min.js')}}" defer></script>
 
     <script src="{{asset($activeTemplateTrue.'js/slick.min.js')}}"></script>
-    <script src="{{asset($activeTemplateTrue.'js/wow.min.js')}}"></script>
+    <script src="{{asset($activeTemplateTrue.'js/wow.min.js')}}" defer></script>
     <script src="{{asset($activeTemplateTrue.'js/main.js')}}?v={{ @filemtime(base_path('../assets/presets/default/js/main.js')) ?: '1.0' }}"></script>
 
     @stack('script-lib')

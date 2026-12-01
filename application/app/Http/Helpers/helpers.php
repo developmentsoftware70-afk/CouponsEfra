@@ -231,6 +231,13 @@ function getPageSections($arr = false)
 function getImage($image, $size = null)
 {
     $clean = '';
+    $normalized = ltrim(str_replace('\\', '/', (string) $image), '/');
+    if (preg_match('#^assets/images/(?!_webp/)(.+)\.(png|jpe?g)$#i', $normalized, $m)) {
+        $webpRel = 'assets/images/_webp/' . $m[1] . '.webp';
+        if ((file_exists($webpRel) && is_file($webpRel)) || (file_exists(base_path('../' . $webpRel)) && is_file(base_path('../' . $webpRel)))) {
+            return asset($webpRel) . $clean;
+        }
+    }
     if ((file_exists($image) && is_file($image)) || (file_exists(base_path('../' . $image)) && is_file(base_path('../' . $image)))) {
         return asset($image) . $clean;
     }
